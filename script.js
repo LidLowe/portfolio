@@ -29,17 +29,11 @@ document.documentElement.className += " js";
       "a11y.lang.kk": "Kazakh (Қазақша)",
       "a11y.lang.ru": "Russian (Русский)",
       "a11y.lang.en": "English",
-      "a11y.music": "Background music",
-      "a11y.musicMissing": "The music track was not found (assets/ambient.mp3).",
       "a11y.toTop": "Back to top",
-      "a11y.sliderPrev": "Back",
-      "a11y.sliderNext": "Forward",
-      "a11y.slideOf": "Slide {n} of {total}",
 
       "nav.news": "NEWS",
       "nav.about": "ABOUT",
       "nav.education": "EDUCATION",
-      "nav.media": "MEDIA",
       "nav.projects": "PROJECTS",
       "nav.plans": "PLANS",
       "nav.contact": "CONTACT",
@@ -52,7 +46,6 @@ document.documentElement.className += " js";
       "hero.tagline": "Computer Systems and Software student at KBTU · Almaty",
       "hero.scroll": "DESCEND",
       "hero.edge": "MARGULAN · ZHASKAIRATULY · MMXXVI",
-      "gnav.jp": "妖精帝国 · PERSONAL SITE",
 
       "news.title": "NEWS",
       "news.items": [
@@ -65,8 +58,6 @@ document.documentElement.className += " js";
       "about.title": "ABOUT",
       "about.p1": "Third-year student of Computer Systems and Software at KBTU (School of Information Technology and Engineering, Almaty). Before that — the Republican Physics-Mathematics School, Almaty, 2020–2024. I care about how things work at the lowest level: from soldering a laptop mainboard to implementing cryptographic algorithms byte by byte.",
       "about.p2": "Outside the university: deep into J-rock and J-pop — Yousei Teikoku, Kishida Kyoudan, ALTIMA, MYTH & ROID, OxT. Niche JRPGs, calisthenics, and laptop repair with soldering as hands-on hobbies. FLOW's COLORS is on rotation too.",
-      "about.photo": "PHOTO",
-      "about.caption": "[Photo caption or source]",
 
       "education.title": "EDUCATION",
       "education.items": [
@@ -74,12 +65,6 @@ document.documentElement.className += " js";
         ["RFMS Almaty — Republican Physics-Mathematics School", "2020–2024. Physics and mathematics focus — where I learned to think in systems and prove things properly."],
         ["Decentrathon 6.0 — participant", "Kazakhstan's largest multitrack hackathon (Oct 30–31, 2026). Worked on the Support Copilot by Grand Mobile track; participant certificate."]
       ],
-
-      "media.title": "MEDIA",
-      "media.caption1": "[Photo or video 1 — short caption.]",
-      "media.caption2": "[Photo or video 2 — short caption.]",
-      "media.caption3": "[Photo or video 3 — short caption.]",
-      "media.caption4": "[Photo or video 4 — short caption.]",
 
       "projects.title": "PROJECTS",
       "projects.items": [
@@ -114,17 +99,11 @@ document.documentElement.className += " js";
       "a11y.lang.kk": "Казахский (Қазақша)",
       "a11y.lang.ru": "Русский",
       "a11y.lang.en": "Английский (English)",
-      "a11y.music": "Фоновая музыка",
-      "a11y.musicMissing": "Аудиофайл не найден (assets/ambient.mp3).",
       "a11y.toTop": "Наверх",
-      "a11y.sliderPrev": "Назад",
-      "a11y.sliderNext": "Вперёд",
-      "a11y.slideOf": "Слайд {n} из {total}",
 
       "nav.news": "НОВОСТИ",
       "nav.about": "О СЕБЕ",
       "nav.education": "ОБРАЗОВАНИЕ",
-      "nav.media": "МЕДИА",
       "nav.projects": "ПРОЕКТЫ",
       "nav.plans": "ПЛАНЫ",
       "nav.contact": "КОНТАКТЫ",
@@ -137,7 +116,6 @@ document.documentElement.className += " js";
       "hero.tagline": "Студент Computer Systems and Software (КТиПО) в KBTU · Алматы",
       "hero.scroll": "ВНИЗ",
       "hero.edge": "MARGULAN · ZHASKAIRATULY · MMXXVI",
-      "gnav.jp": "妖精帝国 · ЛИЧНЫЙ САЙТ",
 
       "news.title": "НОВОСТИ",
       "news.items": [
@@ -150,26 +128,18 @@ document.documentElement.className += " js";
       "about.title": "О СЕБЕ",
       "about.p1": "Студент 3 курса специальности «Вычислительная техника и программное обеспечение» в KBTU (ШИТиИ, Алматы). До этого — РФМШ Алматы, 2020–2024. Мне интересно, как всё устроено на нижнем уровне: от пайки материнской платы ноутбука до имплементации криптографических алгоритмов побайтно.",
       "about.p2": "Вне университета: J-rock и J-pop — Yousei Teikoku, Kishida Kyoudan, ALTIMA, MYTH & ROID, OxT. Нишевые JRPG, калистеника, ремонт ноутбуков и пайка как hands-on хобби. В ротации и COLORS от FLOW.",
-      "about.photo": "ФОТО",
-      "about.caption": "[Подпись к фото или источник]",
 
       "education.title": "ОБРАЗОВАНИЕ",
       "education.items": [
         ["KBTU — Казахско-Британский технический университет", "Бакалавриат «Вычислительная техника и программное обеспечение» (ШИТиИ), Алматы. Поступил в 2024, сейчас 3 курс. Завершённые дисциплины: ООП и дизайн, Прикладная криптография (симметричные, асимметричные и хеш-алгоритмы по стандартам NIST — с нуля), Алгоритмы и структуры данных (реализованы все базовые структуры), Линейная алгебра для инженеров, Calculus 2, Физика 1."],
         ["РФМШ Алматы — Республиканская физико-математическая школа", "2020–2024. Физико-математический профиль — там я научился думать системами и строго доказывать."],
-        ["Decentrathon 6.0 — участник", "Крупнейший мультиыкциональный хакатон Казахстана (30–31 октября 2026). Трек Support Copilot by Grand Mobile; сертификат участника."]
+        ["Decentrathon 6.0 — участник", "Крупнейший мультитрековый хакатон Казахстана (30–31 октября 2026). Трек Support Copilot by Grand Mobile; сертификат участника."]
       ],
-
-      "media.title": "МЕДИА",
-      "media.caption1": "[Фото или видео 1 — короткая подпись.]",
-      "media.caption2": "[Фото или видео 2 — короткая подпись.]",
-      "media.caption3": "[Фото или видео 3 — короткая подпись.]",
-      "media.caption4": "[Фото или видео 4 — короткая подпись.]",
 
       "projects.title": "ПРОЕКТЫ",
       "projects.items": [
         ["FocusWithAI", "ИИ-трекер глубокой работы для Windows. Gemini Live в реальном времени оценивает активность относительно цели спринта (захват окна, контекст браузера через расширение), ведёт HUD отвлечений и вмешивается сигналами и голосом. Полный профайлер задержек (кадр → классификация, P50–P99) и privacy-first дизайн: скриншоты только в памяти, API-ключ в диспетчере учётных данных Windows. Python, WebSocket, панель на чистом JS.", "КОД"],
-        ["Decentrathon 6.0", "Участие в крупнейшем мультиыкциональном хакатоне Казахстана — трек Support Copilot by Grand Mobile. Командная работа в условиях дедлайна; сертификат участника.", "ХАКАТОН"],
+        ["Decentrathon 6.0", "Участие в крупнейшем мультитрековом хакатоне Казахстана — трек Support Copilot by Grand Mobile. Командная работа в условиях дедлайна; сертификат участника.", "ХАКАТОН"],
         ["Hardware-мастерская", "Ремонт ноутбуков и пайка как хобби: диагностика на уровне плат, замена компонентов, микропайка. Hands-on сторона моего пути в embedded.", "ДРУГОЕ"]
       ],
 
@@ -199,17 +169,11 @@ document.documentElement.className += " js";
       "a11y.lang.kk": "Қазақ тілі",
       "a11y.lang.ru": "Орыс тілі (Русский)",
       "a11y.lang.en": "Ағылшын тілі (English)",
-      "a11y.music": "Фондық музыка",
-      "a11y.musicMissing": "Аудиофайл табылмады (assets/ambient.mp3).",
       "a11y.toTop": "Жоғарыға",
-      "a11y.sliderPrev": "Артқа",
-      "a11y.sliderNext": "Алға",
-      "a11y.slideOf": "Қазір {total} слайдтың {n}-шісі ашылып тұр",
 
       "nav.news": "ЖАҢАЛЫҚТАР",
       "nav.about": "МЕН ТУРАЛЫ",
       "nav.education": "БІЛІМ",
-      "nav.media": "МЕДИА",
       "nav.projects": "ЖОБАЛАР",
       "nav.plans": "ЖОСПАРЛАР",
       "nav.contact": "БАЙЛАНЫС",
@@ -222,7 +186,6 @@ document.documentElement.className += " js";
       "hero.tagline": "KBTU Computer Systems and Software (Есептеу техникасы және бағдарламалық қамтамасыз ету) студенты · Алматы",
       "hero.scroll": "ТӨМЕН",
       "hero.edge": "MARGULAN · ZHASKAIRATULY · MMXXVI",
-      "gnav.jp": "妖精帝国 · ЖЕКЕ САЙТ",
 
       "news.title": "ЖАҢАЛЫҚТАР",
       "news.items": [
@@ -235,26 +198,18 @@ document.documentElement.className += " js";
       "about.title": "МЕН ТУРАЛЫ",
       "about.p1": "KBTU-дің «Есептеу техникасы және бағдарламалық қамтамасыз ету» мамандығының 3-курс студенты (ШИТиИ, Алматы). Одан бұрын — Алматы РФМШ, 2020–2024. Маған заттардың төменгі деңгейде қалай жұмыс істейтіні қызық: ноутбук аналық платасын пісуден бастап криптографиялық алгоритмдерді байттап жүзеге асыруға дейін.",
       "about.p2": "Университеттен тыс: J-rock және J-pop — Yousei Teikoku, Kishida Kyoudan, ALTIMA, MYTH & ROID, OxT. Нишалық JRPG, калистеника, ноутбук жөндеу және пайка — қолданбалы хобби. Rotation-та FLOW-дың COLORS әні де бар.",
-      "about.photo": "ФОТО",
-      "about.caption": "[Фото сипаттамасы немесе дереккөзі]",
 
       "education.title": "БІЛІМ",
       "education.items": [
         ["KBTU — Қазақ-Британ техникалық университеті", "«Есептеу техникасы және бағдарламалық қамтамасыз ету» бакалавриаты (ШИТиИ), Алматы. 2024 жылы түстім, қазір 3-курс. Аяқталған пәндер: ООП және дизайн, Қолданбалы криптография (NIST стандарттары бойынша симметриялық, асимметриялық және хеш алгоритмдерді нөлден жүзеге асыру), Алгоритмдер және деректер құрылымдары (негізгі құрылымдардың бәрі жүзеге асырылды), Инженерлерге арналған сызықтық алгебра, Calculus 2, Физика 1."],
         ["Алматы РФМШ — Республикалық физика-математика мектебі", "2020–2024. Физика-математика бағыты — жүйелермен ойлауды және қатаң дәлелдеуді сонда үйрендім."],
-        ["Decentrathon 6.0 — қатысушы", "Қазақстанның ең ірі мультиык хакатоны (2026 ж. 30–31 қазан). Support Copilot by Grand Mobile бағыты; қатысушы сертификаты."]
+        ["Decentrathon 6.0 — қатысушы", "Қазақстанның ең ірі көпбағытты хакатоны (2026 ж. 30–31 қазан). Support Copilot by Grand Mobile бағыты; қатысушы сертификаты."]
       ],
-
-      "media.title": "МЕДИА",
-      "media.caption1": "[Фото немесе видео 1 — қысқаша сипаттама.]",
-      "media.caption2": "[Фото немесе видео 2 — қысқаша сипаттама.]",
-      "media.caption3": "[Фото немесе видео 3 — қысқаша сипаттама.]",
-      "media.caption4": "[Фото немесе видео 4 — қысқаша сипаттама.]",
 
       "projects.title": "ЖОБАЛАР",
       "projects.items": [
         ["FocusWithAI", "Windows үшін AI-көмекші терең жұмыс трекері. Gemini Live спринт мақсатына қатысты белсенділікті нақты уақытта бағалайды (терезені түсіру, extension арқылы браузер контексті), алаңдау HUD-ін жүргізеді және сигналдармен, дауыспен араласады. Толық кешігу профайлері (кадр → классификация, P50–P99) және privacy-first дизайн: скриншоттар жадыда ғана, API-кілт Windows Credential Manager-де. Python, WebSocket, таза JS панель.", "КОД"],
-        ["Decentrathon 6.0", "Қазақстанның ең ірі мультиык хакатонының қатысушысы — Support Copilot by Grand Mobile бағыты. Дедлайн жағдайында командалық жұмыс; қатысушы сертификаты.", "ХАКАТОН"],
+        ["Decentrathon 6.0", "Қазақстанның ең ірі көпбағытты хакатонының қатысушысы — Support Copilot by Grand Mobile бағыты. Дедлайн жағдайында командалық жұмыс; қатысушы сертификаты.", "ХАКАТОН"],
         ["Hardware шеберхана", "Ноутбук жөндеу және пайка — хобби ретінде: платалық диагностика, компоненттерді ауыстыру, микро-пайка. Embedded жолымның қолданбалы жағы.", "БАСҚА"]
       ],
 
@@ -491,7 +446,14 @@ document.documentElement.className += " js";
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     scrollToInstant(0);
     document.body.classList.add("is-intro");
-    introTimer = window.setTimeout(finishIntro, INTRO.total * 1000);
+    if (window.sessionStorage && sessionStorage.getItem("tsis01.intro") === "seen") {
+      finishIntro();
+    } else {
+      try { sessionStorage.setItem("tsis01.intro", "seen"); } catch (e) {}
+      introTimer = window.setTimeout(finishIntro, INTRO.total * 1000);
+      var skipBtn = document.getElementById("intro-skip");
+      if (skipBtn) skipBtn.addEventListener("click", finishIntro);
+    }
   }
 
   function finishIntro() {
@@ -700,48 +662,6 @@ document.documentElement.className += " js";
     });
   }
 
-  /* ---------- 9. Media slider: 2-up from 835px, 1-up below ---------- */
-  function initSlider() {
-    var track = document.getElementById("slider-track");
-    var prev = document.getElementById("slide-prev");
-    var next = document.getElementById("slide-next");
-    var status = document.getElementById("slider-status");
-    if (!track || !prev || !next) return;
-    var total = track.children.length;
-    var index = 0;
-    var startX = null;
-
-    function perView() {
-      return mqWide && mqWide.matches ? 2 : 1;
-    }
-
-    function render() {
-      var max = Math.max(0, total - perView());
-      index = Math.max(0, Math.min(index, max));
-      track.style.transform = "translate3d(" + (-index * 100 / perView()) + "%, 0, 0)";
-      prev.disabled = index === 0;
-      next.disabled = index === max;
-      if (status) status.textContent = fmt(t("a11y.slideOf"), { n: index + 1, total: total });
-    }
-
-    prev.addEventListener("click", function () { index -= 1; render(); });
-    next.addEventListener("click", function () { index += 1; render(); });
-    watchMedia(mqWide, render);
-
-    track.addEventListener("pointerdown", function (e) { startX = e.clientX; });
-    track.addEventListener("pointerup", function (e) {   // swipe
-      if (startX === null) return;
-      var dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) < 40) return;
-      index += dx < 0 ? 1 : -1;
-      render();
-    });
-    track.addEventListener("pointercancel", function () { startX = null; });
-
-    render();
-    afterLangChange.push(render);
-  }
 
   /* ---------- 10. Scroll effects: custom scrollbar, hero parallax, header ---------- */
   function initScroll() {
@@ -842,37 +762,6 @@ document.documentElement.className += " js";
     render();
   }
 
-  /* ---------- 11. Background music — starts only from the ♪ button ---------- */
-  function initMusic() {
-    var button = document.getElementById("music-toggle");
-    var audio = document.getElementById("ambient");
-    if (!button || !audio) return;
-    audio.volume = 0.35;
-
-    function unavailable() {        // no track at assets/ambient.mp3: never fake a "playing" state
-      audio.pause();
-      button.setAttribute("aria-pressed", "false");
-      button.disabled = true;
-      button.title = t("a11y.musicMissing");
-    }
-
-    button.addEventListener("click", function () {
-      if (audio.paused) {
-        try {
-          var attempt = audio.play();
-          if (attempt && typeof attempt.then === "function") attempt.then(null, unavailable);
-        } catch (err) {
-          unavailable();
-          return;
-        }
-        button.setAttribute("aria-pressed", "true");
-      } else {
-        audio.pause();
-        button.setAttribute("aria-pressed", "false");
-      }
-    });
-    audio.addEventListener("error", unavailable);
-  }
 
   /* ---------- 12. Boot ---------- */
   function init() {
@@ -885,8 +774,6 @@ document.documentElement.className += " js";
     applyContact();
     initLangSwitch();
     initNav();
-    initSlider();
-    initMusic();
     initReveals();
     initDust();
     initScroll();

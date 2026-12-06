@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP&family=Pirata+One&family=Ruslan+Display&family=Shippori+Mincho+B1:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:wght@500;700&family=Noto+Sans+JP&display=swap">
   <link rel="stylesheet" href="style.css">
   <!-- Loaded here (after CSS, before <body>) on purpose: it flags <html class="js"> before the first paint,
        so nothing flashes. If it cannot load, the page simply stays a static, readable document. -->
@@ -55,6 +55,7 @@
     <i class="intro__drop intro__drop--2"></i>
     <i class="intro__drop intro__drop--3"></i>
     <div class="intro__flood"></div>
+    <button class="intro__skip" id="intro-skip" type="button">SKIP</button>
     <p class="intro__name"><span class="intro__word" data-intro-letters>MARGULAN</span></p>
   </div>
 
@@ -66,8 +67,10 @@
       <svg class="sigil bar__sigil" viewBox="0 0 712 1123" aria-hidden="true" focusable="false"><use href="#sigil-path"/></svg>
       <span data-i18n="brand.name">MARGULAN</span>
     </a>
+    <nav class="bar__nav" aria-label="Sections">
+        <a href="#news">NEWS</a><a href="#about">ABOUT</a><a href="#education">EDUCATION</a><a href="#projects">PROJECTS</a><a href="#plans">PLANS</a><a href="#contact">CONTACT</a>
+      </nav>
     <div class="bar__controls">
-      <button class="bar-btn" id="music-toggle" type="button" aria-pressed="false" aria-label="Background music" data-i18n="a11y.music" data-i18n-attr="aria-label"><span class="bar-btn__icon" aria-hidden="true">♪</span></button>
       <div class="lang" role="group" aria-label="Language" data-i18n="a11y.lang" data-i18n-attr="aria-label">
         <button class="bar-btn" type="button" data-lang="kk" aria-pressed="false" aria-label="Kazakh (Қазақша)" data-i18n="a11y.lang.kk" data-i18n-attr="aria-label">KZ</button>
         <button class="bar-btn" type="button" data-lang="ru" aria-pressed="false" aria-label="Russian (Русский)" data-i18n="a11y.lang.ru" data-i18n-attr="aria-label">RU</button>
@@ -83,12 +86,10 @@
       <li class="gnav__item"><a class="gnav__link" href="#news"><span data-i18n="nav.news">NEWS</span></a></li>
       <li class="gnav__item"><a class="gnav__link" href="#about"><span data-i18n="nav.about">ABOUT</span></a></li>
       <li class="gnav__item"><a class="gnav__link" href="#education"><span data-i18n="nav.education">EDUCATION</span></a></li>
-      <li class="gnav__item"><a class="gnav__link" href="#media"><span data-i18n="nav.media">MEDIA</span></a></li>
       <li class="gnav__item"><a class="gnav__link" href="#projects"><span data-i18n="nav.projects">PROJECTS</span></a></li>
       <li class="gnav__item"><a class="gnav__link" href="#plans"><span data-i18n="nav.plans">PLANS</span></a></li>
       <li class="gnav__item"><a class="gnav__link" href="#contact"><span data-i18n="nav.contact">CONTACT</span></a></li>
     </ul>
-    <p class="gnav__vertical" aria-hidden="true" data-i18n="gnav.jp">妖精帝国 · PERSONAL SITE</p>
   </nav>
 
   <main id="main" tabindex="-1">
@@ -120,22 +121,22 @@
       <ol class="news" id="news-list">
         <li class="news__row">
           <time class="news__date" datetime="2026-12-01">2026.12.01</time>
-          <span class="news__title">[Achievement — headline of the news line.]</span>
+          <span class="news__title">Personal website launch — TSIS #01</span>
           <span class="tag">#ACHV</span>
         </li>
         <li class="news__row">
-          <time class="news__date" datetime="2026-11-18">2026.11.18</time>
-          <span class="news__title">[Project — headline of the news line.]</span>
+          <time class="news__date" datetime="2026-11-14">2026.11.18</time>
+          <span class="news__title">Participant certificate — Decentrathon 6.0</span>
           <span class="tag">#PROJ</span>
         </li>
         <li class="news__row">
           <time class="news__date" datetime="2026-10-30">2026.10.30</time>
-          <span class="news__title">[Study — headline of the news line.]</span>
+          <span class="news__title">Decentrathon 6.0 — Support Copilot track</span>
           <span class="tag">#STUDY</span>
         </li>
         <li class="news__row">
           <time class="news__date" datetime="2026-10-02">2026.10.02</time>
-          <span class="news__title">[Info — headline of the news line.]</span>
+          <span class="news__title">Applied cryptography: NIST algorithms from scratch</span>
           <span class="tag">#INFO</span>
         </li>
       </ol>
@@ -155,13 +156,6 @@
             <p class="codex__lead" data-i18n="about.p1">[Introduction: who I am, what I study and what drives me.]</p>
             <p data-i18n="about.p2">[Second paragraph: interests, hobbies and life outside the university.]</p>
           </div>
-          <figure class="photo">
-            <div class="photo__frame">
-              <svg class="sigil photo__sigil" viewBox="0 0 712 1123" aria-hidden="true" focusable="false"><use href="#sigil-path"/></svg>
-              <span class="photo__label" data-i18n="about.photo">PHOTO</span>
-            </div>
-            <figcaption data-i18n="about.caption">[Photo caption or source]</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -189,54 +183,6 @@
           <h3 class="card__title">[Courses and certificates]</h3>
           <p class="card__text">[Online courses, certifications, competitions and awards.]</p>
         </article>
-      </div>
-    </section>
-
-    <!-- ====== MEDIA ====== -->
-    <section class="sec" id="media" aria-labelledby="media-title">
-      <div class="sec__head">
-        <span class="sec__cross" aria-hidden="true">&#x271D;&#xFE0E;</span>
-        <h2 class="sec__title" id="media-title" data-i18n="media.title">MEDIA</h2>
-        <span class="sec__rule" aria-hidden="true"></span>
-      </div>
-      <div class="slider">
-        <div class="slider__viewport">
-          <ul class="slider__track" id="slider-track">
-            <li class="slide">
-              <div class="slide__frame" aria-hidden="true">
-                <svg class="sigil slide__sigil" viewBox="0 0 712 1123" focusable="false"><use href="#sigil-path"/></svg>
-                <span class="slide__num">I</span>
-              </div>
-              <p class="slide__caption" data-i18n="media.caption1">[Photo or video 1 — short caption.]</p>
-            </li>
-            <li class="slide">
-              <div class="slide__frame" aria-hidden="true">
-                <svg class="sigil slide__sigil" viewBox="0 0 712 1123" focusable="false"><use href="#sigil-path"/></svg>
-                <span class="slide__num">II</span>
-              </div>
-              <p class="slide__caption" data-i18n="media.caption2">[Photo or video 2 — short caption.]</p>
-            </li>
-            <li class="slide">
-              <div class="slide__frame" aria-hidden="true">
-                <svg class="sigil slide__sigil" viewBox="0 0 712 1123" focusable="false"><use href="#sigil-path"/></svg>
-                <span class="slide__num">III</span>
-              </div>
-              <p class="slide__caption" data-i18n="media.caption3">[Photo or video 3 — short caption.]</p>
-            </li>
-            <li class="slide">
-              <div class="slide__frame" aria-hidden="true">
-                <svg class="sigil slide__sigil" viewBox="0 0 712 1123" focusable="false"><use href="#sigil-path"/></svg>
-                <span class="slide__num">IV</span>
-              </div>
-              <p class="slide__caption" data-i18n="media.caption4">[Photo or video 4 — short caption.]</p>
-            </li>
-          </ul>
-        </div>
-        <div class="slider__nav">
-          <button class="slider__btn slider__btn--prev" id="slide-prev" type="button" aria-label="Back"><i class="arw arw--prev"></i></button>
-          <button class="slider__btn slider__btn--next" id="slide-next" type="button" aria-label="Forward"><i class="arw"></i></button>
-        </div>
-        <p class="sr-only" id="slider-status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -308,9 +254,6 @@
 
   <!-- custom scrollbar rail (desktop pointers only) -->
   <div class="cscroll" id="cscroll" aria-hidden="true"><div class="cscroll__thumb" id="cscroll-thumb"></div></div>
-
-  <!-- background music: starts only from the ♪ button; drop a royalty-free track at assets/ambient.mp3 -->
-  <audio id="ambient" src="assets/ambient.mp3" loop preload="none"></audio>
 
 </body>
 </html>

@@ -2,7 +2,7 @@
    TEIKOKU — dark imperial-gothic personal portfolio
    Plain CSS, no build step. BEM-ish naming.
      1 tokens · 2 base · 3 intro · 4 header · 5 nav curtain · 6 hero
-     7 sections · 8 news · 9 codex · 10 cards · 11 slider · 12 footer
+     7 sections · 8 news · 9 codex · 10 cards · 11 footer
      13 scrollbar · 14 reduced motion · 15 responsive · 16 print
    ============================================================ */
 
@@ -29,7 +29,7 @@
 
   /* YT cover language: white Mincho serif for display (see Kuusou Mythology /
      filament covers); Pirata One stays only as the intro-logo accent + Cyrillic fallback. */
-  --font-display: "Shippori Mincho B1", "Pirata One", "Ruslan Display", "Cormorant Garamond", "Times New Roman", serif;
+  --font-display: "Noto Serif", "Shippori Mincho B1", "Cormorant Garamond", Georgia, serif;
   --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-jp: "Noto Sans JP", "Segoe UI", Arial, sans-serif;
 
@@ -654,30 +654,6 @@ main:focus { outline: none; }
 .codex__text p + p { margin-top: 1em; color: var(--bone-dim); }
 .codex__text .codex__lead { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.55; }
 
-.photo { margin: 0; }
-.photo__frame {
-  position: relative;
-  height: 0; padding-bottom: 56.25%;   /* 16:9 */
-  overflow: hidden;
-  border: 1px solid var(--hairline-strong);
-  background: var(--hatch), radial-gradient(ellipse at 50% 40%, rgba(122, 12, 18, .24), transparent 70%), #0a0406;
-}
-.photo__sigil {
-  position: absolute; left: 50%; top: 50%;
-  height: 86%; width: auto; aspect-ratio: 712 / 1123;
-  transform: translate3d(-50%, -50%, 0);
-  color: var(--bone);
-  opacity: .08;
-}
-.photo__label {
-  position: absolute; inset: 0;
-  display: grid; place-items: center;
-  font-family: var(--font-display);
-  font-size: 15px; letter-spacing: .34em; text-indent: .34em;
-  text-transform: uppercase;
-  color: var(--bone-dim);
-}
-.photo figcaption { margin-top: 10px; font-size: 14.5px; color: var(--bone-dim); }
 
 /* ---------- 10. Cards (education / projects) ---------- */
 .cards {
@@ -718,69 +694,7 @@ main:focus { outline: none; }
 }
 .card__text { grid-area: text; font-size: 16.5px; line-height: 1.75; color: var(--bone-dim); }
 
-/* ---------- 11. Media slider ---------- */
-.slider { --slide-gap: 22px; }
-.slider__viewport { overflow: hidden; margin: 0 calc(var(--slide-gap) / -2); }
-.slider__track {
-  display: flex;
-  transition: transform .7s var(--ease);
-  touch-action: pan-y;
-  -webkit-user-select: none; user-select: none;
-  will-change: transform;
-}
-.slide { flex: 0 0 100%; padding: 0 calc(var(--slide-gap) / 2); }
-.slide__frame {
-  position: relative;
-  height: 0; padding-bottom: 56.25%;
-  overflow: hidden;
-  border: 1px solid rgba(201, 164, 92, .2);
-  background: var(--hatch), #0b0406;
-}
-.slide__sigil {
-  position: absolute; left: 50%; top: 50%;
-  height: 82%; width: auto; aspect-ratio: 712 / 1123;
-  transform: translate3d(-50%, -50%, 0);
-  color: var(--bone);
-  opacity: .07;
-}
-.slide__num {
-  position: absolute; inset: 0;
-  display: grid; place-items: center;
-  font-family: var(--font-display);
-  font-size: clamp(34px, 4vw, 52px); letter-spacing: .2em; text-indent: .2em;
-  color: rgba(230, 221, 207, .3);
-}
-.slide__caption { margin-top: 12px; font-size: 14.5px; color: var(--bone-dim); }
-
-.slider__nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
-.slider__btn {
-  width: 88px; height: 44px;
-  display: grid; place-items: center;
-  color: var(--bone);
-  transition: transform .35s var(--ease), color .3s, opacity .3s;
-}
-.slider__btn:hover:not(:disabled), .slider__btn:focus-visible { color: var(--gold); }
-.slider__btn--next:hover:not(:disabled) { transform: translate3d(5px, 0, 0); }
-.slider__btn--prev:hover:not(:disabled) { transform: translate3d(-5px, 0, 0); }
-.slider__btn:disabled { opacity: .28; cursor: default; }
-
-.arw {                                   /* long arrow: 1px shaft + 45° chevron head */
-  position: relative; display: block;
-  width: 56px; height: 12px;
-}
-.arw::before {
-  content: "";
-  position: absolute; left: 0; top: 50%; width: 100%; height: 1px; margin-top: -.5px;
-  background: currentColor;
-}
-.arw::after {
-  content: "";
-  position: absolute; right: 2px; top: 50%; width: 8px; height: 8px; margin-top: -4.5px;
-  border-top: 1px solid currentColor; border-right: 1px solid currentColor;
-  transform: rotate(45deg);
-}
-.arw--prev { transform: scaleX(-1); }
-
+/* (removed: media slider / photo frame / music — audit P1-1/P1-2/P1-4) */
 /* ---------- 12. Footer / contact ---------- */
 .foot {
   position: relative; overflow: hidden;
@@ -917,7 +831,7 @@ main:focus { outline: none; }
 /* ---------- 16. Print: content only ---------- */
 @media print {
   .intro, .bar, .gnav, .cscroll, .skip-link,
-  .hero__dust, .hero__sigil, .hero__scroll, .hero__edge, .slider__nav { display: none !important; }
+  .hero__dust, .hero__sigil, .hero__scroll, .hero__edge { display: none !important; }
   html, body { background: #fff; color: #111; }
   .hero { min-height: 0; padding: 24px 0; background: none; overflow: visible; }
   .hero::before, .hero::after, .foot::before, .foot::after { display: none; }
@@ -930,8 +844,62 @@ main:focus { outline: none; }
   .sec, .foot { max-width: none; padding: 16px 0; }
   .sec + .sec::before { display: none; }
   .card, .codex, .news__row, .slide { break-inside: avoid; border-color: #999; background: none; }
-  .codex__bgword, .photo__sigil, .slide__sigil { display: none; }
+  .codex__bgword { display: none; }
   .hero__kicker, .hero__tagline, .card__text, .news__date, .slide__caption, .foot__privacy, .foot__copy { color: #111; }
   .foot__link::before { display: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-family: var(--font-body); font-size: 11pt; }
 }
+
+/* ---------- desktop header nav (audit P2-3) ---------- */
+.bar__nav { display: none; }
+@media (min-width: 835px) {
+  .bar__nav {
+    display: flex;
+    gap: clamp(14px, 1.8vw, 26px);
+    margin-left: clamp(18px, 3vw, 44px);
+    margin-right: auto;
+  }
+  .bar__nav a {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    letter-spacing: .18em;
+    color: var(--bone-dim);
+    text-transform: uppercase;
+    position: relative;
+    padding: 6px 2px;
+    transition: color .25s;
+  }
+  .bar__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 2px;
+    width: 100%; height: 1px;
+    background: var(--blood-bright);
+    transform: scaleX(0);
+    transform-origin: 0 0;
+    transition: transform .3s var(--ease);
+  }
+  .bar__nav a:hover { color: var(--bone); }
+  .bar__nav a:hover::after { transform: scaleX(1); }
+  .bar-btn--burger { display: none; }
+}
+
+/* ---------- intro skip (audit P2-2) ---------- */
+.intro__skip {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 5vh, 40px);
+  z-index: 5;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: var(--bone-dim);
+  border: 1px solid rgba(230, 221, 207, .3);
+  padding: 9px 20px;
+  cursor: pointer;
+  background: none;
+  transition: color .25s, border-color .25s;
+}
+.intro__skip:hover, .intro__skip:focus-visible { color: var(--bone); border-color: var(--bone); }
+.no-js .intro__skip { display: none; }
