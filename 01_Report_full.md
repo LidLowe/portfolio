@@ -1,7 +1,7 @@
 # TSIS #01 — 01_Report
 
 Student: Margulan Zhaskairatuly · SITE, 3rd year · KBTU
-Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final commit: 03188e3 (tag v1.0)
+Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final release: git tag v1.0 in the repository
 
 ---
 

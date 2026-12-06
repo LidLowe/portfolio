@@ -10,7 +10,7 @@ first visit, refresh once — free hosting has a short cold start.)
 Final commit
 ------------
 992c6e1  "TSIS #01: personal portfolio website (teikoku design, kk/ru/en)"
-03188e3  release: 01_Report.pdf, 04_Demo.txt, cleanup intermediates  (tag: v1.0)
+Final release = git tag v1.0 in the repository (03188e3, then docs-fix commit 658614d; tag moved to the last commit)
 
 Test credentials
 ----------------

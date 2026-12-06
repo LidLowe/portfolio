@@ -6,7 +6,7 @@ base = pathlib.Path(__file__).parent
 files = ["docs/01-requirements.md", "docs/02-design.md", "docs/04-privacy-ethics.md",
          "docs/03-traceability.md", "docs/05-reflection.md", "docs/AI_Evidence.md"]
 hdr = ("# TSIS #01 — 01_Report\n\nStudent: Margulan Zhaskairatuly · SITE, 3rd year · KBTU\n"
-       "Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final commit: 03188e3 (tag v1.0)\n\n---\n\n")
+       "Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final release: git tag v1.0 in the repository\n\n---\n\n")
 md = hdr
 for f in files:
     p = base / f
