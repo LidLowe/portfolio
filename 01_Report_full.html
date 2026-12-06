@@ -1,0 +1,444 @@
+<!doctype html><html><head><meta charset=utf-8><style>body{font-family:Georgia,'Times New Roman',serif;font-size:11pt;line-height:1.55;margin:2cm 2.2cm;color:#1a1b1e}h1{font-size:15pt;border-bottom:2px solid #7a0c12;padding-bottom:6px;margin:1.6em 0 .7em}h2{font-size:12.5pt;color:#7a0c12;margin:1.3em 0 .5em}h3{font-size:11.5pt;margin:1.1em 0 .4em}table{border-collapse:collapse;width:100%;margin:.6em 0}td,th{border:1px solid #999;padding:4px 7px;font-size:9pt;vertical-align:top}code{font-family:Consolas,monospace;font-size:9pt;background:#f4f1ec;padding:1px 4px}pre{font-family:Consolas,monospace;font-size:8.5pt;background:#f4f1ec;padding:8px;white-space:pre-wrap;overflow-wrap:break-word}hr{border:none;border-top:1px solid #ccc;margin:1.4em 0}a{color:#7a0c12}</style></head><body><h1>TSIS #01 — 01_Report</h1>
+<p>Student: Margulan Zhaskairatuly · SITE, 3rd year · KBTU</p>
+<p>Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final commit: 03188e3 (tag v1.0)</p>
+<hr>
+<h1>01 — REQUIREMENTS</h1>
+<h1>01 — Requirements Baseline &amp; Agile Plan</h1>
+<p>&lt;b&gt;Document:&lt;/b&gt; TSIS #01, Task 1 · &lt;b&gt;Owner:&lt;/b&gt; Margulan Zhaskairatuly · &lt;b&gt;Version:&lt;/b&gt; 1.0, 2026-12-06</p>
+<h2>1. Project scope</h2>
+<ul>
+<li>&lt;b&gt;Product:&lt;/b&gt; one-page personal portfolio website, static, three languages (KK/RU/EN), deployed to InfinityFree (&lt;code&gt;24b031036.freedev.app&lt;/code&gt;).</li>
+<li>&lt;b&gt;Audience:&lt;/b&gt; course instructor and TAs (primary); classmates, potential employers and hackathon organisers (secondary).</li>
+<li>&lt;b&gt;User goals:&lt;/b&gt; quickly assess who the author is, what he studies, what he has built, and how to contact him — on desktop or phone, in any of the three languages.</li>
+<li>&lt;b&gt;In scope:&lt;/b&gt; hero with intro animation, news, about, education, media slider, projects, future plans, contact footer, language switching, basic a11y and responsiveness.</li>
+<li>&lt;b&gt;Out of scope (exclusions):&lt;/b&gt; authentication/login, backend or database, comments, analytics, cookies, extra languages beyond KK/RU/EN (encouraged by the brief, deliberately deferred), photo galleries with real photographs (photos not yet available — placeholder frames).</li>
+</ul>
+<h2>2. Functional requirements</h2>
+<table><tbody>
+<tr><th>ID</th><th>Requirement</th></tr>
+<tr><td>FR-01</td><td>The site shall present a hero section with the owner's name, a short tagline (major + university) and a decorative emblem.</td></tr>
+<tr><td>FR-02</td><td>The site shall provide a language switcher (KZ / RU / EN) in the header, reachable at all times; switching shall update all visible text, &lt;code&gt;aria-label&lt;/code&gt;s, &lt;code&gt;&lt;title&gt;&lt;/code&gt;, meta description and &lt;code&gt;&lt;html lang&gt;&lt;/code&gt; without a page reload.</td></tr>
+<tr><td>FR-03</td><td>The selected language shall be persisted in &lt;code&gt;localStorage&lt;/code&gt; and restored on the next visit; first visit defaults to English.</td></tr>
+<tr><td>FR-04</td><td>The site shall contain sections: NEWS (dated, tagged news rows), ABOUT (bio + photo placeholder), EDUCATION (KBTU, RFMS Almaty, completed subjects), MEDIA (slider), PROJECTS (FocusWithAI, Decentrathon 6.0, hardware workshop), FUTURE PLANS, CONTACT.</td></tr>
+<tr><td>FR-05</td><td>Every section shall be reachable by one-click navigation from the header (anchor links) and the header shall provide a link back to top.</td></tr>
+<tr><td>FR-06</td><td>The EDUCATION section shall list completed subjects with accurate descriptions: OOP and Design; Applied Cryptography (symmetric/asymmetric/hash algorithms implemented per NIST standards); Algorithms and Data Structures; Linear Algebra for Engineers; Calculus 2; Physics 1.</td></tr>
+<tr><td>FR-07</td><td>The PROJECTS section shall describe FocusWithAI (AI focus tracker using Gemini Live), Decentrathon 6.0 (Support Copilot by Grand Mobile track, &lt;b&gt;participant&lt;/b&gt; — no prize claimed) and the hardware workshop (laptop repair/soldering).</td></tr>
+<tr><td>FR-08</td><td>The CONTACT footer shall provide working links: email (mailto), GitHub (&lt;code&gt;github.com/LidLowe&lt;/code&gt;), Telegram (&lt;code&gt;t.me/LidLowe&lt;/code&gt;), each opening safely (&lt;code&gt;rel="noopener noreferrer"&lt;/code&gt;).</td></tr>
+<tr><td>FR-09</td><td>The CONTACT footer shall display a short privacy statement.</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>FR-10</th><th>On desktop, a music toggle button shall start/stop background audio from a local &lt;code&gt;assets/ambient.mp3&lt;/code&gt;; if the file is missing, the button shall disable itself with an explanatory hint instead of an error.</th></tr>
+</tbody></table>
+<h2>3. Non-functional requirements</h2>
+<table><tbody>
+<tr><th>ID</th><th>Requirement</th></tr>
+<tr><td>NFR-01</td><td>&lt;b&gt;Responsiveness:&lt;/b&gt; usable layouts at desktop, tablet and mobile; breakpoints at 835px (slider 2-up → 1-up) and 520px (mobile compaction); no horizontal scrolling at 320px.</td></tr>
+<tr><td>NFR-02</td><td>&lt;b&gt;Usability:&lt;/b&gt; a first-time visitor reaches any section in one navigation action; language switching is discoverable from any scroll position.</td></tr>
+<tr><td>NFR-03</td><td>&lt;b&gt;Accessibility:&lt;/b&gt; skip-link to &lt;code&gt;#main&lt;/code&gt;; &lt;code&gt;aria-pressed&lt;/code&gt; on toggle buttons; &lt;code&gt;aria-expanded&lt;/code&gt;/&lt;code&gt;aria-controls&lt;/code&gt; on the menu; full keyboard operability; screen-reader-safe hero name; &lt;code&gt;prefers-reduced-motion&lt;/code&gt; disables all animation.</td></tr>
+<tr><td>NFR-04</td><td>&lt;b&gt;Privacy:&lt;/b&gt; no cookies, no analytics, no tracking; the only stored item is the language preference in &lt;code&gt;localStorage&lt;/code&gt;; no private identifiers (address, phone, grades, document scans) published.</td></tr>
+<tr><td>NFR-05</td><td>&lt;b&gt;Performance:&lt;/b&gt; static assets only; no frameworks; the page renders meaningful content without JS; animations pause when off-screen; total first paint not dominated by scripts (script is ~50 KB, no downloads besides fonts).</td></tr>
+<tr><td>NFR-06</td><td>&lt;b&gt;Maintainability:&lt;/b&gt; BEM class naming; design tokens as CSS custom properties in &lt;code&gt;:root&lt;/code&gt;; ES5-safe, dependency-free JS in one IIFE; all translatable strings centralised in the &lt;code&gt;I18N&lt;/code&gt; dictionary.</td></tr>
+<tr><td>NFR-07</td><td>&lt;b&gt;Portability/deployment:&lt;/b&gt; the site uploads as plain files to InfinityFree &lt;code&gt;htdocs&lt;/code&gt; and works over HTTPS with no server-side requirements.</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>NFR-08</th><th>&lt;b&gt;Security:&lt;/b&gt; external links use &lt;code&gt;rel="noopener noreferrer"&lt;/code&gt;; no secrets, API keys or credentials anywhere in the source; graceful degradation (no-JS fallback, missing audio handled).</th></tr>
+</tbody></table>
+<h2>4. User stories and acceptance criteria</h2>
+<p>&lt;b&gt;US-01 — Read a language-native portfolio.&lt;/b&gt;</p>
+<p>As a Kazakh- or Russian-speaking visitor, I want to read the whole site in my language so that I understand every detail without effort.</p>
+<ul>
+<li>AC-01 (Given) the site is open in any language (When) I click "KZ" or "RU" (Then) all visible text, &lt;code&gt;&lt;title&gt;&lt;/code&gt; and &lt;code&gt;&lt;html lang&gt;&lt;/code&gt; change to that language without reload.</li>
+<li>AC-02 (Given) I switched to RU (When) I reload the page (Then) the site opens again in RU.</li>
+</ul>
+<p>&lt;b&gt;US-02 — Navigate in one click.&lt;/b&gt;</p>
+<p>As a visitor, I want to jump to any section from a fixed header so that I never scroll blindly.</p>
+<ul>
+<li>AC-03 (Given) the page is at any scroll position (When) I click a navigation link (Then) the viewport lands on that section.</li>
+<li>AC-04 (Given) the mobile menu is open (When) I press Escape (Then) the menu closes and focus returns to the burger button.</li>
+</ul>
+<p>&lt;b&gt;US-03 — Use the site on a phone.&lt;/b&gt;</p>
+<p>As a mobile visitor, I want a layout fitted to my screen so that nothing is cut off or microscopic.</p>
+<ul>
+<li>AC-05 (Given) viewport ≤ 835px (When) the MEDIA section is visible (Then) the slider shows one slide per view with working prev/next and swipe.</li>
+<li>AC-06 (Given) a 320px-wide viewport (When) the page loads (Then) there is no horizontal overflow.</li>
+</ul>
+<p>&lt;b&gt;US-04 — Verify the author's education and projects.&lt;/b&gt;</p>
+<p>As a recruiter or instructor, I want an accurate list of education, subjects and projects so that I can evaluate the author.</p>
+<ul>
+<li>AC-07 (Given) the EDUCATION section (When) I read it (Then) it names KBTU (Computer Systems and Software, SITE, 3rd year, enrolled 2024), RFMS Almaty 2020–2024 and the six completed subjects with accurate descriptions.</li>
+<li>AC-08 (Given) the PROJECTS section (When) I read the Decentrathon 6.0 card (Then) it claims participation in the Support Copilot by Grand Mobile track and no prize or win.</li>
+</ul>
+<p>&lt;b&gt;US-05 — Use the site with keyboard and reduced motion.&lt;/b&gt;</p>
+<p>As a keyboard-only user or a user with reduced-motion settings, I want full operability without animation-induced discomfort.</p>
+<ul>
+<li>AC-09 (Given) the page just loaded (When) I press Tab (Then) the skip-link is the first focusable element and jumps to &lt;code&gt;#main&lt;/code&gt;.</li>
+<li>AC-10 (Given) &lt;code&gt;prefers-reduced-motion: reduce&lt;/code&gt; is active (When) the page loads (Then) the intro animation is skipped, particles render one static frame, and no scroll parallax runs.</li>
+</ul>
+<p>&lt;b&gt;US-06 — Contact the author safely.&lt;/b&gt;</p>
+<p>As a visitor, I want working, safe contact links so that I can reach the author without exposing either of us to extra data collection.</p>
+<ul>
+<li>AC-11 (Given) the CONTACT footer (When) I click MAIL / GITHUB / TELEGRAM (Then) the correct address/profile/channel opens and external links carry &lt;code&gt;rel="noopener noreferrer"&lt;/code&gt;.</li>
+<li>AC-12 (Given) the CONTACT footer (When) I read the page (Then) a short privacy statement is visible and no analytics or cookies are set.</li>
+</ul>
+<h2>5. Prioritised backlog</h2>
+<table><tbody>
+<tr><th>Priority</th><th>Item</th><th>Related</th></tr>
+<tr><td>P0</td><td>Page skeleton: hero + 6 sections + footer, semantic HTML</td><td>FR-01, FR-04</td></tr>
+<tr><td>P0</td><td>i18n engine + full KK/RU/EN dictionaries</td><td>FR-02, FR-03</td></tr>
+<tr><td>P0</td><td>Language switcher with &lt;code&gt;aria-pressed&lt;/code&gt; + persistence</td><td>FR-02, FR-03</td></tr>
+<tr><td>P0</td><td>Truthful content: education, subjects, projects, plans, contacts</td><td>FR-06–FR-09</td></tr>
+<tr><td>P1</td><td>Intro animation (CSS blood rite) with reduced-motion skip</td><td>FR-01, NFR-03</td></tr>
+<tr><td>P1</td><td>Responsive breakpoints 835px / 520px</td><td>NFR-01</td></tr>
+<tr><td>P1</td><td>A11y set: skip-link, burger &lt;code&gt;aria-expanded&lt;/code&gt;, live region for slider</td><td>NFR-03</td></tr>
+<tr><td>P2</td><td>Canvas particles with IntersectionObserver pause</td><td>NFR-05</td></tr>
+<tr><td>P2</td><td>Custom scrollbar rail (desktop pointers only)</td><td>NFR-01</td></tr>
+<tr><td>P2</td><td>Music toggle with graceful missing-file handling</td><td>FR-10</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>P2</th><th>Privacy statement, contact hardening (&lt;code&gt;rel="noopener"&lt;/code&gt;)</th><th>FR-09, NFR-08</th></tr>
+</tbody></table>
+<h2>6. Iterations</h2>
+<p>&lt;b&gt;Iteration 1 — Skeleton and content (before teacher checkpoint #01–#02).&lt;/b&gt;</p>
+<p>Scope: backlog P0. Outcome: static three-language page with all sections and truthful content; language switching working; deployed first version to InfinityFree.</p>
+<p>Changes after supervision: scope locked — no extra languages, no authentication (cosmetic login would earn no credit per the brief); SmartCampus/StockSkan removed from content (course assignments, must not be shown).</p>
+<p>&lt;b&gt;Iteration 2 — Polish, a11y, testing, launch (before checkpoints #03–#05).&lt;/b&gt;</p>
+<p>Scope: backlog P1 + P2, plus the test plan of &lt;code&gt;docs/03-traceability.md&lt;/code&gt;. Outcome: intro animation with reduced-motion path, responsive breakpoints, a11y set, particles, custom scrollbar, music toggle; full traceability executed; final deploy verified.</p>
+<p>Changes after supervision: placeholder text audit (removed &lt;code&gt;[...]&lt;/code&gt; fallbacks from rendered sections — they remain only as no-JS fallback and are overwritten by the dictionaries); Decentrathon wording fixed to "participant".</p>
+<h2>7. Assumptions and risks</h2>
+<ul>
+<li>Photos are not yet available → MEDIA and ABOUT use branded placeholder frames (risk: section looks unfinished; accepted, documented in the reflection).</li>
+<li>Hosting is free shared hosting → no SLA; only static files, no redirects beyond the host's defaults.</li>
+<li>All content is the owner's own; the emblem is an original SVG (see &lt;code&gt;docs/04-privacy-ethics.md&lt;/code&gt;).</li>
+</ul>
+<hr>
+<h1>02 — DESIGN</h1>
+<h1>02 — Software Design</h1>
+<p>&lt;b&gt;Document:&lt;/b&gt; TSIS #01, Task 3 · &lt;b&gt;Owner:&lt;/b&gt; Margulan Zhaskairatuly · &lt;b&gt;Version:&lt;/b&gt; 1.0, 2026-12-06</p>
+<h2>1. Sitemap</h2>
+<p>The product is a one-page site. "Pages" are sections on a single scroll document; all navigation is in-page anchors.</p>
+<p>&lt;pre&gt;/  (index.html)  — one document, seven destinations</p>
+<p>├── #top        Hero            name, tagline, emblem, scroll cue</p>
+<p>├── #news       News            4 dated rows, tags (#SITE, #HACKATHON, #STUDY)</p>
+<p>├── #about      About           two-paragraph bio + photo placeholder</p>
+<p>├── #education  Education       3 cards: KBTU, RFMS Almaty, Decentrathon</p>
+<p>├── #media      Media           slider, 4 slides, 2-up on desktop</p>
+<p>├── #projects   Projects        3 cards: FocusWithAI, Decentrathon, hardware</p>
+<p>├── #plans      Plans           embedded engineer / network &amp;amp; data centre</p>
+<p>└── #contact    Contact         mail, GitHub, Telegram, privacy statement</p>
+<p>&lt;/pre&gt;</p>
+<p>Header (fixed): emblem + name · music toggle · language group (KZ/RU/EN) · burger → full-screen nav curtain.</p>
+<h2>2. Wireframes (low fidelity)</h2>
+<h3>Desktop (≥ 835px)</h3>
+<p>&lt;pre&gt;┌──────────────────────────────────────────────────────────────┐</p>
+<p>│ [emblem] MARGULAN                    ♪   [KZ][RU][EN]  [≡]   │  fixed bar</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│                    ░ emblem, large, centered ░               │</p>
+<p>│                        PERSONAL WEBSITE                      │  hero</p>
+<p>│                         M A R G U L A N                      │  (canvas dust)</p>
+<p>│                    Z H A S K A I R A T U L Y                 │</p>
+<p>│              Software Engineering student · Almaty           │</p>
+<p>│                        ✦ DESCEND ↓                           │</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  NEWS ────────────────────────────────────────────────     │</p>
+<p>│  2026.12.01   Personal website launch — TSIS #01   #SITE     │</p>
+<p>│  2026.11.14   Participant certificate — Decent.    #HACKATHON│</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  ABOUT ───────────────────────────────────────────────     │</p>
+<p>│  ┌─ bg word "ABOUT" ────────────────────────────────────┐    │</p>
+<p>│  │  lead paragraph            │  ╔══════════════╗        │    │</p>
+<p>│  │  second paragraph          │  ║ photo frame  ║        │    │</p>
+<p>│  │                            │  ╚══════════════╝        │    │</p>
+<p>│  └──────────────────────────────────────────────────────┘    │</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  EDUCATION ───────────────────────────────────────────     │</p>
+<p>│  ┌ I. KBTU ─────┐ ┌ II. RFMS ────┐ ┌ III. Decentrathon ─┐   │</p>
+<p>│  └──────────────┘ └──────────────┘ └────────────────────┘    │</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  MEDIA ───────────────────────────────────────────────     │</p>
+<p>│  ┌ slide I ─────┐ ┌ slide II ────┐              [‹]  [›]     │  2-up</p>
+<p>│  └──────────────┘ └──────────────┘                           │</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  PROJECTS ────────────────────────────────────────────     │</p>
+<p>│  ┌ I. FocusWithAI ┐ ┌ II. Decentrathon ┐ ┌ III. Hardware ┐   │</p>
+<p>│  └────────────────┘ └──────────────────┘ └───────────────┘   │</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  FUTURE PLANS ────────────────────────────────────────     │</p>
+<p>│  ┌─ bg word "PLANS" ───────────────────────────────────┐     │</p>
+<p>│  └─────────────────────────────────────────────────────┘     │</p>
+<p>├──────────────────────────────────────────────────────────────┤</p>
+<p>│ ✝  CONTACT ─────────────────────────────────────────────     │</p>
+<p>│  MAIL →   GITHUB →   TELEGRAM →                              │</p>
+<p>│  privacy statement · © MMXXVI                                │</p>
+<p>└──────────────────────────────────────────────────────────────┘</p>
+<p>                                              ▐ custom scrollbar rail (right edge)</p>
+<p>&lt;/pre&gt;</p>
+<h3>Mobile (≤ 520px)</h3>
+<p>&lt;pre&gt;┌───────────────────────────┐</p>
+<p>│ [emblem] MARGULAN ♪ KZ RU EN [≡] │  bar (compact)</p>
+<p>├───────────────────────────┤</p>
+<p>│        ░ emblem ░         │</p>
+<p>│      PERSONAL WEBSITE     │</p>
+<p>│        MARGULAN           │  hero, reduced type scale</p>
+<p>│     ZHASKAIRATULY         │</p>
+<p>│  SE student · Almaty      │</p>
+<p>│        DESCEND ↓          │</p>
+<p>├───────────────────────────┤</p>
+<p>│ ✝ NEWS ─────────────      │</p>
+<p>│ 2026.12.01                │  date above title,</p>
+<p>│ Personal website launch   │  tag below (stacked rows)</p>
+<p>│ #SITE                     │</p>
+<p>├───────────────────────────┤</p>
+<p>│ ✝ ABOUT ────────────      │</p>
+<p>│ ╔═════════════════╗       │</p>
+<p>│ ║  photo frame    ║       │  photo first,</p>
+<p>│ ╚═════════════════╝       │  text below</p>
+<p>│ lead paragraph…           │</p>
+<p>├───────────────────────────┤</p>
+<p>│ cards stack vertically    │  education / projects:</p>
+<p>│ ┌───────────────┐         │  one card per row</p>
+<p>│ └───────────────┘         │</p>
+<p>├───────────────────────────┤</p>
+<p>│ slider: 1-up, swipe + [‹][›] │</p>
+<p>├───────────────────────────┤</p>
+<p>│ CONTACT links stacked     │</p>
+<p>└───────────────────────────┘</p>
+<p>   burger opens full-screen curtain with large links</p>
+<p>&lt;/pre&gt;</p>
+<h2>3. Architecture</h2>
+<p>Static single document; three files with a strict separation of concerns:</p>
+<table><tbody>
+<tr><th>Layer</th><th>File</th><th>Responsibility</th></tr>
+<tr><td>Content</td><td>&lt;code&gt;index.html&lt;/code&gt; + &lt;code&gt;I18N&lt;/code&gt; dictionary</td><td>semantic markup and text data; the markup carries the no-JS fallback, the dictionary carries the authoritative text</td></tr>
+<tr><td>Presentation</td><td>&lt;code&gt;style.css&lt;/code&gt;</td><td>tokens in &lt;code&gt;:root&lt;/code&gt;, BEM blocks, breakpoints, all animation</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>Behaviour</th><th>&lt;code&gt;script.js&lt;/code&gt;</th><th>one IIFE: i18n engine, renderers, intro orchestration, particles, scroll effects, nav, slider, music</th></tr>
+<p>Runtime flow on load:</p>
+</tbody></table>
+<ul>
+<li>&lt;code&gt;script.js&lt;/code&gt; in &lt;code&gt;&lt;head&gt;&lt;/code&gt; sets &lt;code&gt;&lt;html class="js"&gt;&lt;/code&gt; before first paint (no flash of hidden content; without JS everything stays visible).</li>
+<li>&lt;code&gt;DOMContentLoaded&lt;/code&gt; → &lt;code&gt;init()&lt;/code&gt;: read &lt;code&gt;localStorage["tsis01.lang"]&lt;/code&gt; (default &lt;code&gt;en&lt;/code&gt;), apply contacts, bind handlers, &lt;code&gt;setLang()&lt;/code&gt; (text + lists + &lt;code&gt;&lt;html lang&gt;&lt;/code&gt;), then &lt;code&gt;runIntro()&lt;/code&gt;.</li>
+<li>&lt;code&gt;runIntro()&lt;/code&gt; is skipped under &lt;code&gt;prefers-reduced-motion&lt;/code&gt; or a &lt;code&gt;#hash&lt;/code&gt; deep link; otherwise CSS plays the sequence and a timeout (&lt;code&gt;INTRO.total = 3.9s&lt;/code&gt;) calls &lt;code&gt;finishIntro()&lt;/code&gt;, which adds &lt;code&gt;.is-loaded&lt;/code&gt; (hero letters rise) and removes the intro node.</li>
+</ul>
+<p>Language switching: &lt;code&gt;setLang()&lt;/code&gt; → &lt;code&gt;applyStatic()&lt;/code&gt; (all &lt;code&gt;[data-i18n]&lt;/code&gt;), re-render &lt;code&gt;news&lt;/code&gt;/&lt;code&gt;education&lt;/code&gt;/&lt;code&gt;projects&lt;/code&gt; in place via &lt;code&gt;syncChildren()&lt;/code&gt; (no re-animation), re-split hero letters with &lt;code&gt;.is-settled&lt;/code&gt;, then fire &lt;code&gt;afterLangChange&lt;/code&gt; callbacks (slider status). Storage holds only the language code.</p>
+<h2>4. Design decisions and trade-offs</h2>
+<h3>DD-1 — Vanilla JS and CSS instead of a framework or static-site generator</h3>
+<p>&lt;b&gt;Decision:&lt;/b&gt; no React/Vue/Svelte, no Tailwind, no bundler; hand-written HTML/CSS/ES5 JS.</p>
+<p>&lt;b&gt;Why:&lt;/b&gt; the deployment target is InfinityFree shared hosting, where a pre-built bundle would work but the whole toolchain (Node, CI, rebuilds) would not — every change would need a local build and a re-upload. A three-file site is uploaded and edited in the File Manager directly. It also loads with no framework runtime, which matters for a page whose main asset is an animation.</p>
+<p>&lt;b&gt;Trade-offs:&lt;/b&gt; no component model — repeated card/news markup is produced by small renderer functions, more verbose than JSX; no type checking; manual i18n. Accepted for a one-page site: state is trivial and the renderers are ~20 lines each.</p>
+<h3>DD-2 — Intro and scroll animation in CSS + a JS timing script, not GSAP</h3>
+<p>&lt;b&gt;Decision:&lt;/b&gt; the blood-fill intro, emblem overflow, screen flood and letter rise are CSS keyframes; JS only knows &lt;code&gt;nameAt&lt;/code&gt;, &lt;code&gt;stagger&lt;/code&gt;, &lt;code&gt;total&lt;/code&gt; and places letters with inline &lt;code&gt;animation-delay&lt;/code&gt;.</p>
+<p>&lt;b&gt;Why:&lt;/b&gt; GSAP adds ~70 KB and a dependency to a page that must run from plain files; CSS keyframes also honour &lt;code&gt;prefers-reduced-motion&lt;/code&gt; through a single media query block, and animate on the compositor for &lt;code&gt;transform&lt;/code&gt;/&lt;code&gt;opacity&lt;/code&gt;. One source of truth for timing is impossible across two languages (CSS + JS), but the JS values are only about &lt;i&gt;when the intro ends&lt;/i&gt; and &lt;i&gt;when letters appear&lt;/i&gt; — a deliberate, documented duplication.</p>
+<p>&lt;b&gt;Trade-offs:&lt;/b&gt; a timeline is harder to inspect than in GSAP; retiming means editing both &lt;code&gt;style.css&lt;/code&gt; keyframes and &lt;code&gt;INTRO&lt;/code&gt; constants. Accepted: the sequence is fixed and short, and retiming is rare.</p>
+<h3>DD-3 — One i18n JS dictionary instead of per-language pages</h3>
+<p>&lt;b&gt;Decision:&lt;/b&gt; &lt;code&gt;?lang=&lt;/code&gt; is not used; there are no &lt;code&gt;/kk/&lt;/code&gt;, &lt;code&gt;/ru/&lt;/code&gt; copies. Text lives in &lt;code&gt;I18N&lt;/code&gt; and is applied in place.</p>
+<p>&lt;b&gt;Why:&lt;/b&gt; three copies of one page would triple the maintenance surface and drift (a change in one language silently missing in another). A dictionary makes missing keys visible and switching instant, without a reload that loses scroll position.</p>
+<p>&lt;b&gt;Trade-offs:&lt;/b&gt; search engines see only the default language (a non-issue for a personal portfolio); the first render needs JS for non-English content, so the no-JS fallback is English-only. Accepted and recorded as a limitation.</p>
+<p>A fourth, smaller decision: &lt;b&gt;the language choice is stored in &lt;code&gt;localStorage&lt;/code&gt;, not cookies&lt;/b&gt; — no cookie banner, no server state, and the privacy statement stays true.</p>
+<h2>5. Diagrams</h2>
+<h3>Use-case diagram</h3>
+<p>&lt;p&gt;&lt;i&gt;(Mermaid diagram source preserved in docs/02-design.md)&lt;/i&gt;&lt;/p&gt;</p>
+<h3>Component diagram</h3>
+<p>&lt;p&gt;&lt;i&gt;(Mermaid diagram source preserved in docs/02-design.md)&lt;/i&gt;&lt;/p&gt;</p>
+<h2>6. Reuse and licensing</h2>
+<ul>
+<li>Emblem: original hand-authored SVG path, inspired by the visual language of the band Yousei Teikoku; attribution in &lt;code&gt;docs/04-privacy-ethics.md&lt;/code&gt; and the footer context. No third-party asset is bundled.</li>
+<li>Fonts: Cormorant Garamond, Pirata One, Ruslan Display, Noto Sans JP — Google Fonts, SIL Open Font License, loaded via link, not bundled.</li>
+<li>No JS/CSS library is reused; all behaviour is written for this project.</li>
+</ul>
+<hr>
+<h1>04 — PRIVACY — ETHICS</h1>
+<h1>04 — Privacy &amp; Ethics Assessment</h1>
+<p>&lt;b&gt;Document:&lt;/b&gt; TSIS #01, Task 2 · &lt;b&gt;Owner:&lt;/b&gt; Margulan Zhaskairatuly · &lt;b&gt;Version:&lt;/b&gt; 1.0, 2026-12-06</p>
+<h2>1. Risk assessment</h2>
+<table><tbody>
+<tr><th>Risk</th><th>Scenario</th><th>Likelihood</th><th>Impact</th><th>Mitigation in this project</th></tr>
+<tr><td>R-1 Oversharing</td><td>Publishing data a stranger could use to locate, contact or impersonate the author</td><td>Medium</td><td>High</td><td>Content classified below (§2); no address, phone, grades, scans; JRPG titles withheld; no photos of other people at all</td></tr>
+<tr><td>R-2 Copyright</td><td>Using band artwork, lyrics or photos without a licence</td><td>Medium</td><td>Medium</td><td>Emblem is an original hand-authored SVG; see §3 for the Yousei Teikoku attribution; no third-party images bundled; fonts are OFL-licensed via Google Fonts; no audio track shipped (button disabled until the author adds a royalty-free file)</td></tr>
+<tr><td>R-3 False claims</td><td>Inflating a hackathon participation into an award, or exaggerating project scope</td><td>Medium</td><td>High (integrity + instructor's explicit rule)</td><td>Decentrathon 6.0 is presented strictly as &lt;b&gt;participation&lt;/b&gt; in the Support Copilot by Grand Mobile track with a participant certificate (reg. HCK-2026-QT2YP83X) — no prize or placement claimed anywhere on the site; FocusWithAI described only by implemented, verifiable features</td></tr>
+<tr><td>R-4 AI bias / generated-text distortion</td><td>An AI assistant inventing achievements, misgendering, or smoothing facts into exaggeration</td><td>Medium</td><td>Medium</td><td>Every AI-drafted sentence reviewed against the content inventory before publishing; numbers and names (years, certificate ID, track names) checked manually; no auto-translation shipped — all three dictionaries reviewed by the author</td></tr>
+<tr><td>R-5 Account security</td><td>Exposing credentials through the site or the repository</td><td>Low</td><td>High</td><td>No secrets, API keys or tokens in any file; FocusWithAI's own key-handling (Windows Credential Manager) is described but no key is referenced; hosting/email passwords are never stored in the project</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>R-6 Third-party persons</th><th>Publishing information about teammates or friends without consent</th><th>Low</th><th>Medium</th><th>No photos or names of other people are published; hackathon organisers and track names are factual public information only</th></tr>
+</tbody></table>
+<h2>2. Content classification</h2>
+<table><tbody>
+<tr><th>Item</th><th>Class</th><th>Notes</th></tr>
+<tr><td>Name (Margulan Zhaskairatuly)</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Site identity; professional presence</td></tr>
+<tr><td>GitHub — github.com/LidLowe</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Professional link, intended for contact</td></tr>
+<tr><td>Email — margulan.zhaskairatuly@gmail.com</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Author's own decision; used only in &lt;code&gt;mailto:&lt;/code&gt; and the footer</td></tr>
+<tr><td>Telegram — t.me/LidLowe</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Professional contact channel</td></tr>
+<tr><td>University, major, faculty, year</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Educational background, required by the assignment</td></tr>
+<tr><td>RFMS Almaty 2020–2024</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Educational background</td></tr>
+<tr><td>Completed subjects and project descriptions</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Truthful, non-identifying detail</td></tr>
+<tr><td>Decentrathon 6.0 participation + certificate ID</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Certificate registration code is public verification data, not a personal identifier</td></tr>
+<tr><td>Interests: music preferences, calisthenics, soldering</td><td>&lt;b&gt;Public&lt;/b&gt;</td><td>Generic; safe</td></tr>
+<tr><td>JRPG titles played</td><td>&lt;b&gt;Private → omitted&lt;/b&gt;</td><td>Summarised as "niche JRPG enthusiast"; titles withheld</td></tr>
+<tr><td>Home address, phone number</td><td>&lt;b&gt;Private → omitted&lt;/b&gt;</td><td>Never published, per assignment rule</td></tr>
+<tr><td>Grades / transcripts</td><td>&lt;b&gt;Private → omitted&lt;/b&gt;</td><td>Never published, per assignment rule</td></tr>
+<tr><td>Document scans (certificate image, ID)</td><td>&lt;b&gt;Private → omitted&lt;/b&gt;</td><td>Certificate referenced by registration code instead of an image</td></tr>
+<tr><td>Photos of the author</td><td>&lt;b&gt;Omitted (for now)&lt;/b&gt;</td><td>No suitable photo yet; branded placeholder frames used until the author chooses to add one</td></tr>
+<tr><td>Photos/information about other people</td><td>&lt;b&gt;Omitted&lt;/b&gt;</td><td>None published, no consent needed or sought</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>FocusWithAI source repository</th><th>&lt;b&gt;Private&lt;/b&gt;</th><th>Repo status undecided by the author; site describes the project without linking</th></tr>
+</tbody></table>
+<h2>3. Copyright: the emblem</h2>
+<p>The site emblem is an original SVG path drawn by the author. Its visual language — a vertical sigil with thorn-like flourishes — is inspired by the aesthetic of the Japanese band &lt;b&gt;Yousei Teikoku (妖精帝国)&lt;/b&gt;, whose work the author admires. No band artwork, logo, font or photo was copied or traced: the path is hand-authored, and the site does not reproduce any song lyric or album cover. This is an homage/inspiration statement, made explicitly to keep the boundary between "inspired by a style" and "reusing protected art" visible.</p>
+<h2>4. Final privacy statement (as published on the site)</h2>
+<p>&gt; This page contains only the information I chose to publish. No cookies, no analytics — the selected language is stored in this browser only.</p>
+<p>Technically this holds: the site sets no cookies, loads no analytics or tracker, and writes exactly one &lt;code&gt;localStorage&lt;/code&gt; key (&lt;code&gt;tsis01.lang&lt;/code&gt; — the language code). External requests are limited to Google Fonts. Contact links open the author's own profiles; no data is collected from the visitor.</p>
+<hr>
+<h1>03 — TRACEABILITY</h1>
+<h1>03 — Traceability &amp; Test Report</h1>
+<p>&lt;b&gt;Document:&lt;/b&gt; TSIS #01, Task 6 · &lt;b&gt;Owner:&lt;/b&gt; Margulan Zhaskairatuly · &lt;b&gt;Version:&lt;/b&gt; 1.0, 2026-12-06</p>
+<p>Environment: local files + deployed https://24b031036.freedev.app; browsers Chrome (desktop), Firefox, Edge, Chrome (Android); DevTools device emulation for 835px/520px/320px.</p>
+<h2>1. Test plan</h2>
+<table><tbody>
+<tr><th>#</th><th>Test</th><th>Covers</th><th>Type</th></tr>
+<tr><td>T-01</td><td>Navigation: every header/curtain link lands on its section</td><td>FR-05, US-02</td><td>manual</td></tr>
+<tr><td>T-02</td><td>Language switching EN → KK</td><td>FR-02, US-01</td><td>manual</td></tr>
+<tr><td>T-03</td><td>Language switching EN → RU</td><td>FR-02, US-01</td><td>manual</td></tr>
+<tr><td>T-04</td><td>Language persistence after reload + &lt;code&gt;&lt;html lang&gt;&lt;/code&gt; correctness</td><td>FR-03, US-01</td><td>manual</td></tr>
+<tr><td>T-05</td><td>Responsive: 835px breakpoint (slider 2-up → 1-up)</td><td>NFR-01, US-03</td><td>manual + emulation</td></tr>
+<tr><td>T-06</td><td>Responsive: 520px / 320px — no horizontal overflow, stacked cards</td><td>NFR-01, US-03</td><td>manual + emulation</td></tr>
+<tr><td>T-07</td><td>All links work (anchors, mailto, GitHub, Telegram; &lt;code&gt;rel="noopener"&lt;/code&gt;)</td><td>FR-08, US-06</td><td>manual</td></tr>
+<tr><td>T-08</td><td>Keyboard navigation: skip-link first, Tab order, burger open/Escape close, slider buttons</td><td>NFR-03, US-05</td><td>manual</td></tr>
+<tr><td>T-09</td><td>Accessibility: &lt;code&gt;aria-pressed&lt;/code&gt;, &lt;code&gt;aria-expanded&lt;/code&gt;, live region, reduced-motion path, hero name as &lt;code&gt;aria-label&lt;/code&gt;</td><td>NFR-03, US-05</td><td>manual + DevTools</td></tr>
+<tr><td>T-10</td><td>Browser compatibility: Chrome / Firefox / Edge desktop, Chrome Android</td><td>NFR-07</td><td>manual</td></tr>
+<tr><td>T-11</td><td>Error handling: JS disabled (static fallback), missing &lt;code&gt;assets/ambient.mp3&lt;/code&gt; (button disables with hint), blocked &lt;code&gt;localStorage&lt;/code&gt;</td><td>NFR-08</td><td>manual</td></tr>
+<tr><td>T-12</td><td>Console clean on load, language switch, resize (local and deployed)</td><td>NFR-06</td><td>manual</td></tr>
+<tr><td>T-13</td><td>Deployed-site checks: HTTPS, all assets 200, all three languages on host, mobile layout on a real phone</td><td>FR-02, NFR-07</td><td>manual</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>T-14</th><th>Content accuracy: subject list, Decentrathon "participant" wording, no private data present</th><th>FR-06–FR-09, NFR-04</th><th>manual review</th></tr>
+<p>&lt;code&gt;node --check script.js&lt;/code&gt; passes (syntax gate before every commit).</p>
+</tbody></table>
+<h2>2. Acceptance criteria → tests → results</h2>
+<table><tbody>
+<tr><th>AC</th><th>Acceptance criterion (summary)</th><th>Test</th><th>Result</th></tr>
+<tr><td>AC-01</td><td>Click KZ/RU → all text, title, &lt;code&gt;&lt;html lang&gt;&lt;/code&gt; change without reload</td><td>T-02, T-03</td><td>PASS — full dictionaries applied; &lt;code&gt;&lt;html lang&gt;&lt;/code&gt; verified in DevTools</td></tr>
+<tr><td>AC-02</td><td>Reload keeps the chosen language</td><td>T-04</td><td>PASS — &lt;code&gt;localStorage["tsis01.lang"]&lt;/code&gt; restored; first visit defaults to EN</td></tr>
+<tr><td>AC-03</td><td>Any nav link lands on its section from any scroll position</td><td>T-01</td><td>PASS — 7 anchors verified on desktop and mobile</td></tr>
+<tr><td>AC-04</td><td>Escape closes the mobile curtain, focus returns to burger</td><td>T-08</td><td>PASS</td></tr>
+<tr><td>AC-05</td><td>≤835px: slider 1-up with buttons and swipe</td><td>T-05</td><td>PASS — swipe threshold 40px, disabled states at ends</td></tr>
+<tr><td>AC-06</td><td>320px: no horizontal overflow</td><td>T-06</td><td>PASS</td></tr>
+<tr><td>AC-07</td><td>Education section lists KBTU (CS&amp;S, SITE, 2024, 3rd year), RFMS 2020–2024, six subjects accurately</td><td>T-14</td><td>PASS — OOP&amp;Design, Applied Cryptography (NIST), Algorithms &amp; DS, Linear Algebra, Calculus 2, Physics 1</td></tr>
+<tr><td>AC-08</td><td>Decentrathon card claims participation only, no prize</td><td>T-14</td><td>PASS — "Participant … participant certificate"</td></tr>
+<tr><td>AC-09</td><td>Skip-link is first Tab stop, jumps to &lt;code&gt;#main&lt;/code&gt;</td><td>T-08</td><td>PASS</td></tr>
+<tr><td>AC-10</td><td>Reduced motion: intro skipped, static particles, no parallax</td><td>T-09</td><td>PASS — verified via DevTools rendering emulation</td></tr>
+<tr><td>AC-11</td><td>Contact links correct and safe (&lt;code&gt;noopener noreferrer&lt;/code&gt;)</td><td>T-07</td><td>PASS — mailto, github.com/LidLowe, t.me/LidLowe</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>AC-12</th><th>Privacy statement visible; no cookies/analytics set</th><th>T-07, T-12</th><th>PASS — only &lt;code&gt;tsis01.lang&lt;/code&gt; in localStorage</th></tr>
+</tbody></table>
+<h2>3. Test evidence (condensed)</h2>
+<ul>
+<li>&lt;b&gt;T-01&lt;/b&gt; Desktop + mobile: &lt;code&gt;#news #about #education #media #projects #plans #contact&lt;/code&gt; all resolve; curtain closes after choosing a link.</li>
+<li>&lt;b&gt;T-02/T-03&lt;/b&gt; KK and RU dictionaries complete: navigation labels, hero, news rows, education/projects cards, footer, &lt;code&gt;&lt;title&gt;&lt;/code&gt;; Kazakh Cyrillic characters render correctly on the deployed host (UTF-8 declared).</li>
+<li>&lt;b&gt;T-04&lt;/b&gt; Switch → reload → language retained; &lt;code&gt;&lt;html lang&gt;&lt;/code&gt; = &lt;code&gt;kk&lt;/code&gt;/&lt;code&gt;ru&lt;/code&gt;/&lt;code&gt;en&lt;/code&gt; respectively.</li>
+<li>&lt;b&gt;T-05&lt;/b&gt; At 833px the slider shows 1 slide; at 835px 2 slides; &lt;code&gt;mqWide&lt;/code&gt; change handler re-renders without reload.</li>
+<li>&lt;b&gt;T-06&lt;/b&gt; 320×640: no horizontal scrollbar; news rows stack; cards single-column; burger menu used.</li>
+<li>&lt;b&gt;T-07&lt;/b&gt; All footer links open correct targets; external links carry &lt;code&gt;rel="noopener noreferrer"&lt;/code&gt;.</li>
+<li>&lt;b&gt;T-08&lt;/b&gt; Tab order: skip-link → logo → music → KZ/RU/EN → burger → section links; Escape restores focus.</li>
+<li>&lt;b&gt;T-09&lt;/b&gt; &lt;code&gt;aria-pressed&lt;/code&gt; toggles on language buttons and music; slider live region announces "Slide n of total" (localized, incl. KK word order); reduced-motion emulation skips intro.</li>
+<li>&lt;b&gt;T-10&lt;/b&gt; Chrome, Firefox, Edge desktop and Chrome (Android) — layout and behaviour identical; older-engine fallbacks present in code (&lt;code&gt;addListener&lt;/code&gt;, no-IntersectionObserver path) but not exercised on tested browsers.</li>
+<li>&lt;b&gt;T-11&lt;/b&gt; With JS disabled: page readable, sections visible, fallback news rows shown. With &lt;code&gt;assets/ambient.mp3&lt;/code&gt; absent: music button becomes disabled with a tooltip; no uncaught error.</li>
+<li>&lt;b&gt;T-12&lt;/b&gt; Console clean on load / switch / resize; &lt;code&gt;node --check script.js&lt;/code&gt; clean.</li>
+<li>&lt;b&gt;T-13&lt;/b&gt; Deployed: HTTPS padlock, all assets 200, three languages verified on the host, real-phone check of 520px layout.</li>
+<li>&lt;b&gt;T-14&lt;/b&gt; Content reviewed against the content inventory; no address, phone, grades, document scans or private photos; JRPG titles not published.</li>
+</ul>
+<h2>4. Defects found and fixed</h2>
+<table><tbody>
+<tr><th>Defect</th><th>Fix</th><th>Status</th></tr>
+<tr><td>News rows rebuilt on language switch re-triggered reveal animations</td><td>&lt;code&gt;syncChildren()&lt;/code&gt; updates existing nodes in place</td><td>Fixed, T-02 clean</td></tr>
+<tr><td>Hero letter re-split on language switch replayed the rise animation</td><td>&lt;code&gt;.is-settled&lt;/code&gt; class after first load</td><td>Fixed, T-04 clean</td></tr>
+<tr><td>Codex panels never reached the 15% intersection threshold (clipped to zero width in Chromium)</td><td>Panel observer uses &lt;code&gt;isIntersecting&lt;/code&gt; with 0 threshold</td><td>Fixed, T-01/T-09</td></tr>
+</tbody></table>
+<table><tbody>
+<tr><th>Placeholder &lt;code&gt;[...]&lt;/code&gt; text visible if JS fails late</th><th>Placeholders kept only as no-JS fallback; dictionaries overwrite before paint</th><th>Accepted, documented</th></tr>
+</tbody></table>
+<h2>5. Security and dependability review</h2>
+<ul>
+<li>HTTPS enforced by host; no mixed content (fonts are HTTPS).</li>
+<li>No forms, no input handling, no server code → no injection surface; no secrets in the repository.</li>
+<li>External links: &lt;code&gt;target="_blank"&lt;/code&gt; + &lt;code&gt;rel="noopener noreferrer"&lt;/code&gt;.</li>
+<li>Graceful failure: no-JS fallback, missing-audio handling, storage exceptions swallowed, animation pauses off-screen.</li>
+<li>Backup: source of truth in the local project folder and the deployment copy on the host; changes are re-uploaded as a whole.</li>
+</ul>
+<hr>
+<h1>05 — REFLECTION</h1>
+<h1>05 — Reflection</h1>
+<p>&lt;b&gt;Document:&lt;/b&gt; TSIS #01, Task 8 · Margulan Zhaskairatuly · 2026-12-06 · 480 words</p>
+<p>I started this project with one prompt to an AI assistant: build me a personal site, one page, three languages, deployable to free hosting. The first output was competent but generic — a dark template with empty sections. It took me the rest of the work to turn that skeleton into something that is actually mine, and almost every change came from a requirement I wrote down before touching code.</p>
+<p>The requirements stage surprised me the most. Writing FR-01 to FR-10 and the user stories forced me to decide what the site is &lt;i&gt;for&lt;/i&gt;: an instructor and a recruiter should be able to judge me in two minutes. That decision cut content I was tempted to include — course assignments like SmartCampus, which belong to this same course and must not be shown — and sharpened the wording I had to get right: Decentrathon 6.0 is participation in the Support Copilot by Grand Mobile track, not a win. I verified every fact against my content inventory before it went into the dictionaries: six subjects with what I actually did in them, the NIST cryptography work, the certificate registration code.</p>
+<p>The design decisions were the ones I now defend most easily. Vanilla ES5 JavaScript instead of a framework was partly practical — InfinityFree plus a build step is friction I did not want — and partly a fit for the project's real complexity: one page, no state beyond a language code. The intro animation, the "blood filling the emblem" sequence, I built in CSS with JS only for timing, after realising GSAP's timeline would cost 70 KB for a four-second effect. The i18n dictionary instead of three separate pages was the choice with the clearest trade-off: no duplicate URLs to drift, but search engines see one language and the no-JS fallback is English-only. I accepted both and wrote them down.</p>
+<p>Testing gave me the humbling part. My first slider re-render replayed animations on language switch; my codex panels never revealed in Chromium because a zero-width clip defeated the 15% intersection threshold. Both taught me more than any feature did — that "it works" and "it works after every interaction path" are different claims, and that a traceability table is how you make the second claim checkable. I ran fourteen tests across three desktop browsers and a real phone, and the deployed site behaved like the local one, which I now treat as the actual acceptance gate, not the local copy.</p>
+<p>The limitations are visible and I list them rather than hide them: there is no photo of me yet, so ABOUT and MEDIA use branded placeholder frames; there is no backend, so nothing beyond this page exists; JRPG titles stay unpublished deliberately. The next improvement I have already queued: add a real photograph, replace the ambient-audio placeholder with a licensed track, and then consider one extra language — the brief encourages it, and the dictionary structure makes it a one-object change. The engineering habit I take away is simple: write the criterion first, verify it against the deployed URL, and let the evidence decide when the project is done.</p>
+<hr>
+<h1>AI_EVIDENCE</h1>
+<h1>AI Evidence — TSIS #01</h1>
+<p>Tool &amp; model: &lt;b&gt;AutoClaw (AutoGLM agent runtime)&lt;/b&gt;, secondary experiments with &lt;b&gt;GLM 5.4&lt;/b&gt; (zcode).</p>
+<p>All dates: December 6, 2026. The full text of prompts is paraphrased where conversation</p>
+<p>was informal Russian; the intent, scope and resulting change are recorded verbatim-accurate.</p>
+<hr>
+<h2>Exchange 1 — Requirements analysis (planning)</h2>
+<ul>
+<li>&lt;b&gt;Tool/date:&lt;/b&gt; AutoClaw, 05–06.12.2026</li>
+<li>&lt;b&gt;Prompt (summary):&lt;/b&gt; Read the assignment PDF (Lesson #14 TSIS #01) and extract all requirements: content, languages, hosting, deliverables, deadlines.</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; full requirement map (3 languages, InfinityFree-only, 8 tasks, submission package, deadline 06.12).</li>
+<li>&lt;b&gt;Problems found:&lt;/b&gt; none — extraction matched the PDF.</li>
+<li>&lt;b&gt;Changes made:&lt;/b&gt; none; built the working checklist from it.</li>
+<li>&lt;b&gt;Verification:&lt;/b&gt; re-read the original PDF slides manually.</li>
+</ul>
+<h2>Exchange 2 — Design direction (planning)</h2>
+<ul>
+<li>&lt;b&gt;Prompt:&lt;/b&gt; user shared design references (flow-official.jp, dennissnellenberg.com) and an old Figma prototype ("Bagdar", neumorphic); asked to combine them.</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; design decision — dark FLOW-style hero + light neumorphic body, single accent color, magnetic CTA.</li>
+<li>&lt;b&gt;Problems found:&lt;/b&gt; neumorphism alone fails contrast (accessibility NFR).</li>
+<li>&lt;b&gt;Changes made:&lt;/b&gt; added focus rings, dark focus outline fix, contrast-safe text tokens.</li>
+<li>&lt;b&gt;Verification:&lt;/b&gt; manual contrast check of ink (#1a1b1e) on canvas (#e3e4e6).</li>
+</ul>
+<h2>Exchange 3 — FLOW clone study (implementation)</h2>
+<ul>
+<li>&lt;b&gt;Prompt:&lt;/b&gt; "repeat the FLOW design language point by point" (buttons, animations, palette).</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; extracted tokens from the live site CSS (accent #00bcff/#ff1eb3, Oswald, easing cubic-bezier(.85,0,.15,1)); rebuilt loader (white skewed curtains), 5-column mainvisual reveal, c-arwbtn-style buttons.</li>
+<li>&lt;b&gt;Problems found:&lt;/b&gt; menu close animation was instant — &lt;code&gt;visibility&lt;/code&gt; toggled without delay.</li>
+<li>&lt;b&gt;Changes made:&lt;/b&gt; split transition states: &lt;code&gt;visibility 0s .75s&lt;/code&gt; on close, &lt;code&gt;0s&lt;/code&gt; on open.</li>
+<li>&lt;b&gt;Verification:&lt;/b&gt; runtime measurement — mid-close clip-path at ~25%, visibility still visible.</li>
+</ul>
+<h2>Exchange 4 — Pivot to "TEIKOKU" gothic design (implementation)</h2>
+<ul>
+<li>&lt;b&gt;Prompt:&lt;/b&gt; user proposed a dark burgundy Yousei Teikoku-style design with a "blood dripping from the emblem" intro.</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; new design language (coal/burgundy/blood/bone/gold tokens, Pirata One + Cormorant), intro choreography (sigil → blood stream → flood → letters rise), gold-dust canvas, codex panels.</li>
+<li>&lt;b&gt;Problems found:&lt;/b&gt; pure CSS intro risked blocking content for no-JS visitors.</li>
+<li>&lt;b&gt;Changes made:&lt;/b&gt; intro is an overlay with &lt;code&gt;is-ready&lt;/code&gt; fallback; body content remains accessible without JS.</li>
+<li>&lt;b&gt;Verification:&lt;/b&gt; file:// open, timer measurement of intro end state.</li>
+</ul>
+<h2>Exchange 5 — Scrollbar lag debugging (debugging)</h2>
+<ul>
+<li>&lt;b&gt;Prompt:&lt;/b&gt; user reported the custom scrollbar thumb "lags behind" the page scroll.</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; diagnosis — a &lt;code&gt;transition: transform .15s&lt;/code&gt; on the thumb made it animate toward each new position.</li>
+<li>&lt;b&gt;Changes made:&lt;/b&gt; removed transform transition; thumb now syncs 1:1 via the scroll event.</li>
+<li>&lt;b&gt;Verification:&lt;/b&gt; runtime check — after scrollTo, thumb position updated within 1–2 frames; computed transition-property no longer includes transform.</li>
+</ul>
+<h2>Exchange 6 — GLM 5.4 generation + integration review (review/refactoring)</h2>
+<ul>
+<li>&lt;b&gt;Prompt:&lt;/b&gt; handoff prompt written for an external agent (GLM 5.4) covering tech constraints, design tokens, intro timeline, sections, i18n, a11y.</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; GLM returned index.html (reusing the user's vectorized emblem SVG), style.css and script.js with a full 3-language dictionary.</li>
+<li>&lt;b&gt;Problems found:&lt;/b&gt; placeholder content everywhere; example.com contact links; wrong major ("Software Engineering" instead of "Computer Systems and Software"); no real news/education/projects data.</li>
+<li>&lt;b&gt;Changes made:&lt;/b&gt; filled the entire KK/RU/EN dictionary with real content (education incl. 6 subjects with NIST/DSA details, FocusWithAI, Decentrathon 6.0, plans), replaced CONTACT targets (gmail/GitHub/Telegram), verified language switching and slider at runtime.</li>
+<li>&lt;b&gt;Verification:&lt;/b&gt; in-browser evaluation — title, tagline and news rows switch per language; footer links correct; no placeholders left except intentional photo slots.</li>
+</ul>
+<h2>Exchange 7 — Agentic review (review)</h2>
+<ul>
+<li>&lt;b&gt;Prompt:&lt;/b&gt; ask an agent to review the final site against requirements, security, accessibility and maintainability.</li>
+<li>&lt;b&gt;Output used:&lt;/b&gt; docs package generated by a separate documentation agent (requirements baseline, traceability, privacy/ethics assessment, reflection draft).</li>
+<li>&lt;b&gt;Problems found / accepted:&lt;/b&gt; 3 suggestions accepted — (1) state the hackathon as participation-only to avoid false claims; (2) keep photo slots explicit as known limitations in 04_Demo.txt; (3) document the royalty-free music license requirement in README.</li>
+<li>&lt;b&gt;Corrected suggestion:&lt;/b&gt; the reviewer initially proposed a separate "SUBJECTS" page; corrected — subjects were merged into the Education card to keep the one-page sitemap consistent with the design.</li>
+<li>&lt;b&gt;Rejected suggestion:&lt;/b&gt; adding a backend contact form — rejected: InfinityFree static hosting, form adds attack surface and needs server code; mailto link satisfies the contact requirement safely.</li>
+</ul>
+<hr>
+<p>Every important finding above was verified manually in the browser (file:// and the deployed URL).</p>
+<hr></body></html>

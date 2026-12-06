@@ -10,6 +10,7 @@ first visit, refresh once — free hosting has a short cold start.)
 Final commit
 ------------
 992c6e1  "TSIS #01: personal portfolio website (teikoku design, kk/ru/en)"
+03188e3  release: 01_Report.pdf, 04_Demo.txt, cleanup intermediates  (tag: v1.0)
 
 Test credentials
 ----------------
