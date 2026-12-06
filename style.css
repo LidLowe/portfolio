@@ -191,50 +191,34 @@ main:focus { outline: none; }
   to   { transform: translateX(-178.4px); }
 }
 
-.intro__stream {                        /* overflow: blood runs down from the tendril */
-  position: absolute;
-  left: calc(var(--tip-x) - 5px);
-  top: calc(var(--tip-y) - 4px);
-  width: 10px; height: 0;
-  border-radius: 0 0 5px 5px;
-  background: linear-gradient(180deg, #cc2830 0%, var(--blood-bright) 32%, var(--blood) 72%, #56080f 100%);
-  box-shadow: 0 0 14px rgba(165, 18, 31, .6), 0 0 44px rgba(122, 12, 18, .4);
+.intro__riv {                            /* hairline rivulet drawn along the tendril, SVG units */
+  stroke: url(#sigil-blood);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+  filter: drop-shadow(0 0 6px rgba(165, 18, 31, .55));
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
   opacity: 0;
-  animation: intro-stream 1s 1.85s cubic-bezier(.6, 0, .9, .4) forwards;
+  animation:
+    intro-riv-draw 1.5s 1.9s cubic-bezier(.55, 0, .8, .45) forwards,
+    intro-riv-show .2s 1.9s forwards;
 }
-.intro__stream::after {                 /* bulb at the head of the stream */
-  content: "";
-  position: absolute; left: 50%; bottom: -7px;
-  width: 16px; height: 16px; margin-left: -8px;
-  border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%;
-  background: radial-gradient(circle at 50% 32%, #e2474e 0%, var(--blood-bright) 48%, var(--blood) 100%);
-  box-shadow: 0 0 16px rgba(165, 18, 31, .85);
-}
-@keyframes intro-stream {
-  from { height: 0; opacity: 1; }
-  to   { height: 88vh; opacity: 1; }
-}
+@keyframes intro-riv-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-riv-show { to { opacity: 1; } }
 
-.intro__drop {
-  position: absolute;
-  left: var(--tip-x);
-  width: 6px; height: 10px;
-  margin-left: -3px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #cc2830, var(--blood-bright));
-  box-shadow: 0 0 10px rgba(165, 18, 31, .75);
-  filter: blur(.4px);
+.intro__drop {                           /* teardrops detach from the rivulet and fall past it */
+  fill: var(--blood-bright);
   opacity: 0;
-  animation: intro-drop .55s cubic-bezier(.5, 0, .9, .45) forwards;
+  filter: drop-shadow(0 0 5px rgba(165, 18, 31, .7));
 }
-.intro__drop--1 { top: calc(var(--tip-y) + 3vh);  margin-left: -14px; animation-delay: 2.2s; }
-.intro__drop--2 { top: calc(var(--tip-y) + 9vh);  margin-left: 9px; width: 5px; height: 9px; animation-delay: 2.31s; }
-.intro__drop--3 { top: calc(var(--tip-y) + 15vh); margin-left: -18px; width: 7px; height: 11px; animation-delay: 2.41s; animation-duration: .5s; }
+.intro__drop--1 { animation: intro-drop 0.62s 2.55s cubic-bezier(.5, 0, .85, .4) forwards; }
+.intro__drop--2 { animation: intro-drop 0.5s 2.72s cubic-bezier(.5, 0, .85, .4) forwards; }
 @keyframes intro-drop {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
-  12%  { opacity: 1; }
-  78%  { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(0, 62vh, 0) scale(.9, 1.55); }
+  0%   { opacity: 0; transform: translateY(0) scale(.7); }
+  14%  { opacity: 1; transform: translateY(26px) scale(1); }
+  86%  { opacity: 1; transform: translateY(430px) scale(1.04, .96); }
+  100% { opacity: 0; transform: translateY(520px) scale(1.12, .82); }
 }
 
 .intro__flood {                         /* the screen stains with wine */
