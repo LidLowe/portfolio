@@ -8,8 +8,8 @@
 
 /* ---------- 1. Tokens ---------- */
 :root {
-  --coal: #060304;
-  --coal-2: #0d0507;
+  --coal: #06080b;        /* cold blue-black base (DISORDER era), not brown */
+  --coal-2: #0b0e12;
   --wine: #2b070b;
   --burgundy: #4a0b12;
   --blood: #7a0c12;
@@ -18,6 +18,7 @@
   --bone-dim: #b9ab99;
   --gold: #c9a45c;
   --gold-dim: rgba(201, 164, 92, .35);
+  --steel: rgba(140, 170, 205, .08);  /* cold glass-sheen from DISORDER covers */
 
   /* Derived values — the palette tokens above are never redefined. */
   --blood-glow: #e5303f;             /* blood-bright lifted to AA contrast for small text */
@@ -26,9 +27,9 @@
   --hatch: repeating-linear-gradient(-45deg, rgba(230, 221, 207, .035) 0 1px, transparent 1px 12px);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  /* Pirata One covers Latin only; Ruslan Display takes over for Cyrillic (RU/KK),
-     so blackletter headings survive in all three languages. */
-  --font-display: "Pirata One", "Ruslan Display", "Cormorant Garamond", "Times New Roman", serif;
+  /* YT cover language: white Mincho serif for display (see Kuusou Mythology /
+     filament covers); Pirata One stays only as the intro-logo accent + Cyrillic fallback. */
+  --font-display: "Shippori Mincho B1", "Pirata One", "Ruslan Display", "Cormorant Garamond", "Times New Roman", serif;
   --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-jp: "Noto Sans JP", "Segoe UI", Arial, sans-serif;
 
@@ -70,6 +71,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 svg, canvas { display: block; }
 i { font-style: normal; }
 ::selection { background: var(--blood); color: var(--bone); }
+
+/* film grain over everything — every YT cover is shot on grainy film */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 1150;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
 
 :focus { outline: 2px solid var(--gold); outline-offset: 4px; }
 :focus:not(:focus-visible) { outline: none; }
@@ -555,7 +566,8 @@ main:focus { outline: none; }
   flex: none;
   font-family: var(--font-display);
   font-size: clamp(32px, 4.8vw, 60px); line-height: 1;
-  letter-spacing: .08em;
+  letter-spacing: .16em;             /* DISORDER-style wide tracking */
+  font-weight: 700;
   text-transform: uppercase;
   color: var(--bone);
 }
