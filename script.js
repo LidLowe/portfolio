@@ -184,9 +184,11 @@
     if (!silent) setTimeout(function () { document.body.classList.remove("is-switching"); }, 160);
   }
 
-  document.querySelectorAll(".lang-switch .bar-btn").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
-  });
+  function bindLangButtons() {
+    document.querySelectorAll(".lang-switch .bar-btn").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+  }
 
   /* ---------- intro (once per session, skippable) ---------- */
   var INTRO_TOTAL = 3400;
@@ -336,6 +338,7 @@
   function boot() {
     var saved = "en";
     try { saved = localStorage.getItem(LANG_KEY) || "en"; } catch (e) {}
+    bindLangButtons();
     setLang(saved, true);
     runIntro();
     dust("dust", 130);
