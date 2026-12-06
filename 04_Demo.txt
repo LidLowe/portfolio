@@ -1,0 +1,37 @@
+TSIS #01 — Demo
+================
+
+Public URL
+----------
+https://24b031036.freedev.app
+(InfinityFree subdomain, HTTPS. If the domain shows the parking page on the
+first visit, refresh once — free hosting has a short cold start.)
+
+Final commit
+------------
+992c6e1  "TSIS #01: personal portfolio website (teikoku design, kk/ru/en)"
+
+Test credentials
+----------------
+No login is implemented anywhere on the site — nothing to test.
+
+What to check
+-------------
+1. Intro: the emblem fills with blood, overflows, the screen floods, the name rises (~4 s).
+   Disabled automatically under prefers-reduced-motion.
+2. Language switch KZ / RU / EN in the header — every string switches,
+   including <title>, meta description and aria-labels. Choice persists (localStorage).
+3. Full-screen menu (burger) — curtain wipe, staggered links, closes with the same animation, Escape works.
+4. NEWS rows with #tags; ABOUT codex panel reveals on scroll; EDUCATION cards;
+   MEDIA slider (2-up desktop / 1-up mobile); PROJECTS cards; FUTURE PLANS; CONTACT footer.
+5. Custom scrollbar (desktop pointers only): thin blood-colored thumb, tracks scroll 1:1, draggable.
+6. Mobile layout: resize to ~375px — toolbar collapses to burger, grids stack, slider becomes 1-up.
+
+Known limitations
+-----------------
+- MEDIA slides and the About photo are placeholders until photos are added
+  (the author does not have suitable photos yet; frames and captions are ready).
+- The ♪ button expects assets/ambient.mp3 (royalty-free track); the site works
+  fully without it — the button reports a graceful "track not found" status.
+- Static hosting only: no backend, no analytics, language choice lives in localStorage.
+- Free hosting cold start: first request after inactivity can take a few seconds.
