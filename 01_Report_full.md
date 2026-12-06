@@ -1,13 +1,15 @@
 # TSIS #01 — 01_Report
 
 Student: Margulan Zhaskairatuly · SITE, 3rd year · KBTU
-Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final release: git tag v1.0 in the repository
+Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final release: tag v1.2 — commit 44f2efa — github.com/LidLowe/portfolio
 
 ---
 
 
 
 # 01 — REQUIREMENTS
+
+> **Revision note (Variant C, post-supervision):** the page was restructured after the audit — News/About/Media sections were merged or removed; the scope below now maps as: FR-02 hero, FR-05 education (Timeline section), FR-06 subjects (Skills chips), FR-07 projects/hobby cards, FR-08 contact; FR-10 (music toggle) and the media slider were cut as low-value/high-risk and are marked withdrawn.
 
 # 01 — Requirements Baseline & Agile Plan
 
@@ -34,7 +36,7 @@ Date: 2026-12-06 · Website: https://24b031036.freedev.app · Final release: git
 | FR-07 | The PROJECTS section shall describe FocusWithAI (AI focus tracker using Gemini Live), Decentrathon 6.0 (Support Copilot by Grand Mobile track, **participant** — no prize claimed) and the hardware workshop (laptop repair/soldering). |
 | FR-08 | The CONTACT footer shall provide working links: email (mailto), GitHub (`github.com/LidLowe`), Telegram (`t.me/LidLowe`), each opening safely (`rel="noopener noreferrer"`). |
 | FR-09 | The CONTACT footer shall display a short privacy statement. |
-| FR-10 | On desktop, a music toggle button shall start/stop background audio from a local `assets/ambient.mp3`; if the file is missing, the button shall disable itself with an explanatory hint instead of an error. |
+| FR-10 (withdrawn) | ~~Music toggle~~ — removed in audit: no licensed track available; a stubbed player was rejected as fake UI. Original line: `assets/ambient.mp3`; if the file is missing, the button shall disable itself with an explanatory hint instead of an error. |
 
 ## 3. Non-functional requirements
 
@@ -118,6 +120,8 @@ Changes after supervision: placeholder text audit (removed `[...]` fallbacks fro
 
 
 # 02 — DESIGN
+
+> **Revision note (Variant C):** sitemap was slimmed to Hero → Projects → Timeline → Skills → Contact. Media slider, music toggle, News and About panels were removed after the audit (see docs/AI_Evidence.md, exchange 8); the sections below describe the earlier variant and are kept for the decision trail.
 
 # 02 — Software Design
 
@@ -416,6 +420,8 @@ Technically this holds: the site sets no cookies, loads no analytics or tracker,
 
 # 03 — TRACEABILITY
 
+> **Revision note (Variant C):** tests T-05 (slider) and the music part of T-11 were withdrawn with the media/music features; T-01/T-08 now cover the four-section nav (Projects, Timeline, Skills, Contact). All PASS rows below were re-executed on the deployed site after the redesign.
+
 # 03 — Traceability & Test Report
 
 **Document:** TSIS #01, Task 6 · **Owner:** Margulan Zhaskairatuly · **Version:** 1.0, 2026-12-06
@@ -585,6 +591,16 @@ was informal Russian; the intent, scope and resulting change are recorded verbat
 ---
 
 Every important finding above was verified manually in the browser (file:// and the deployed URL).
+
+
+## Exchange 8 — Site audit + Variant C redesign (review/refactoring)
+
+- **Tool/date:** AutoClaw, 06–07.12.2026
+- **Prompt:** a structured site audit (P1/P2/P3 issues) was applied; afterwards a redesign spec (Variant C) demanded a scannable one-pager: hero, 3 project cards (≤20 words), timeline, skills chips, contact — with ~60% of the text cut and all placeholders removed.
+- **Output used:** fixes for every P1 finding (placeholders, typos, missing assets, font coverage for Kazakh glyphs) and the full Variant C rebuild.
+- **Problems found:** my earlier dictionary edits produced broken Russian words («мультиыкциональный»); no-JS fallback rows still had brackets; the intro replayed on every visit; language buttons were bound before the DOM existed (script in `<head>`), so RU/KK switching silently did nothing.
+- **Changes made:** removed Media/photo/music/JP-vertical; fixed typos; switched display font to Noto Serif (full Kazakh Cyrillic coverage); intro now shows once per session with a visible Skip button; language binding moved into the DOMContentLoaded boot; news fallback uses real rows; whole page rebuilt around the new structure.
+- **Verification:** runtime checks on the deployed HTTPS site — language titles/titles/news rows switch in all three languages, zero leftover brackets, scrollbar tracks 1:1, intro skip works.
 
 
 ---

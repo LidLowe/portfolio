@@ -65,3 +65,13 @@ was informal Russian; the intent, scope and resulting change are recorded verbat
 ---
 
 Every important finding above was verified manually in the browser (file:// and the deployed URL).
+
+
+## Exchange 8 — Site audit + Variant C redesign (review/refactoring)
+
+- **Tool/date:** AutoClaw, 06–07.12.2026
+- **Prompt:** a structured site audit (P1/P2/P3 issues) was applied; afterwards a redesign spec (Variant C) demanded a scannable one-pager: hero, 3 project cards (≤20 words), timeline, skills chips, contact — with ~60% of the text cut and all placeholders removed.
+- **Output used:** fixes for every P1 finding (placeholders, typos, missing assets, font coverage for Kazakh glyphs) and the full Variant C rebuild.
+- **Problems found:** my earlier dictionary edits produced broken Russian words («мультиыкциональный»); no-JS fallback rows still had brackets; the intro replayed on every visit; language buttons were bound before the DOM existed (script in `<head>`), so RU/KK switching silently did nothing.
+- **Changes made:** removed Media/photo/music/JP-vertical; fixed typos; switched display font to Noto Serif (full Kazakh Cyrillic coverage); intro now shows once per session with a visible Skip button; language binding moved into the DOMContentLoaded boot; news fallback uses real rows; whole page rebuilt around the new structure.
+- **Verification:** runtime checks on the deployed HTTPS site — language titles/titles/news rows switch in all three languages, zero leftover brackets, scrollbar tracks 1:1, intro skip works.

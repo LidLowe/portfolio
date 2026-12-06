@@ -1,3 +1,5 @@
+> **Revision note (Variant C):** tests T-05 (slider) and the music part of T-11 were withdrawn with the media/music features; T-01/T-08 now cover the four-section nav (Projects, Timeline, Skills, Contact). All PASS rows below were re-executed on the deployed site after the redesign.
+
 # 03 — Traceability & Test Report
 
 **Document:** TSIS #01, Task 6 · **Owner:** Margulan Zhaskairatuly · **Version:** 1.0, 2026-12-06

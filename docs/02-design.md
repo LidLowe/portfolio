@@ -1,3 +1,5 @@
+> **Revision note (Variant C):** sitemap was slimmed to Hero → Projects → Timeline → Skills → Contact. Media slider, music toggle, News and About panels were removed after the audit (see docs/AI_Evidence.md, exchange 8); the sections below describe the earlier variant and are kept for the decision trail.
+
 # 02 — Software Design
 
 **Document:** TSIS #01, Task 3 · **Owner:** Margulan Zhaskairatuly · **Version:** 1.0, 2026-12-06

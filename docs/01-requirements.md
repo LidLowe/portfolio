@@ -1,3 +1,5 @@
+> **Revision note (Variant C, post-supervision):** the page was restructured after the audit — News/About/Media sections were merged or removed; the scope below now maps as: FR-02 hero, FR-05 education (Timeline section), FR-06 subjects (Skills chips), FR-07 projects/hobby cards, FR-08 contact; FR-10 (music toggle) and the media slider were cut as low-value/high-risk and are marked withdrawn.
+
 # 01 — Requirements Baseline & Agile Plan
 
 **Document:** TSIS #01, Task 1 · **Owner:** Margulan Zhaskairatuly · **Version:** 1.0, 2026-12-06
@@ -23,7 +25,7 @@
 | FR-07 | The PROJECTS section shall describe FocusWithAI (AI focus tracker using Gemini Live), Decentrathon 6.0 (Support Copilot by Grand Mobile track, **participant** — no prize claimed) and the hardware workshop (laptop repair/soldering). |
 | FR-08 | The CONTACT footer shall provide working links: email (mailto), GitHub (`github.com/LidLowe`), Telegram (`t.me/LidLowe`), each opening safely (`rel="noopener noreferrer"`). |
 | FR-09 | The CONTACT footer shall display a short privacy statement. |
-| FR-10 | On desktop, a music toggle button shall start/stop background audio from a local `assets/ambient.mp3`; if the file is missing, the button shall disable itself with an explanatory hint instead of an error. |
+| FR-10 (withdrawn) | ~~Music toggle~~ — removed in audit: no licensed track available; a stubbed player was rejected as fake UI. Original line: `assets/ambient.mp3`; if the file is missing, the button shall disable itself with an explanatory hint instead of an error. |
 
 ## 3. Non-functional requirements
 
