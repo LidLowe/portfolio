@@ -68,7 +68,7 @@ document.documentElement.className += " js";
 
       "projects.title": "PROJECTS",
       "projects.items": [
-        ["FocusWithAI", "AI-assisted deep-work tracker for Windows. Gemini Live evaluates activity against a sprint goal in real time (window capture, browser context via extension), drives a distraction HUD and intervenes with signals and voice. Full latency profiler (frame → classification, P50–P99) and a privacy-first design: screenshots stay in memory, API keys in Windows Credential Manager. Python, WebSocket, vanilla JS panel.", "CODE"],
+        ["FocusWithAI", "AI-assisted deep-work tracker for Windows: Gemini Live scores your focus against a sprint goal in real time and intervenes with signals and voice. Privacy-first — screenshots never leave memory. Python, WebSocket, vanilla JS.", "CODE"],
         ["Decentrathon 6.0", "Participant of Kazakhstan's largest multitrack hackathon — Support Copilot by Grand Mobile track. Team work under a hard deadline; participant certificate.", "HACKATHON"],
         ["Hardware workshop", "Laptop repair and soldering as a hobby: board-level diagnostics, component replacement, micro-soldering. The hands-on side of my embedded-engineering path.", "OTHER"]
       ],
@@ -138,7 +138,7 @@ document.documentElement.className += " js";
 
       "projects.title": "ПРОЕКТЫ",
       "projects.items": [
-        ["FocusWithAI", "ИИ-трекер глубокой работы для Windows. Gemini Live в реальном времени оценивает активность относительно цели спринта (захват окна, контекст браузера через расширение), ведёт HUD отвлечений и вмешивается сигналами и голосом. Полный профайлер задержек (кадр → классификация, P50–P99) и privacy-first дизайн: скриншоты только в памяти, API-ключ в диспетчере учётных данных Windows. Python, WebSocket, панель на чистом JS.", "КОД"],
+        ["FocusWithAI", "ИИ-трекер глубокой работы для Windows: Gemini Live в реальном времени оценивает фокус относительно цели спринта и вмешивается сигналами и голосом. Privacy-first — скриншоты не покидают память. Python, WebSocket, чистый JS.", "КОД"],
         ["Decentrathon 6.0", "Участие в крупнейшем мультитрековом хакатоне Казахстана — трек Support Copilot by Grand Mobile. Командная работа в условиях дедлайна; сертификат участника.", "ХАКАТОН"],
         ["Hardware-мастерская", "Ремонт ноутбуков и пайка как хобби: диагностика на уровне плат, замена компонентов, микропайка. Hands-on сторона моего пути в embedded.", "ДРУГОЕ"]
       ],
@@ -208,7 +208,7 @@ document.documentElement.className += " js";
 
       "projects.title": "ЖОБАЛАР",
       "projects.items": [
-        ["FocusWithAI", "Windows үшін AI-көмекші терең жұмыс трекері. Gemini Live спринт мақсатына қатысты белсенділікті нақты уақытта бағалайды (терезені түсіру, extension арқылы браузер контексті), алаңдау HUD-ін жүргізеді және сигналдармен, дауыспен араласады. Толық кешігу профайлері (кадр → классификация, P50–P99) және privacy-first дизайн: скриншоттар жадыда ғана, API-кілт Windows Credential Manager-де. Python, WebSocket, таза JS панель.", "КОД"],
+        ["FocusWithAI", "Windows үшін AI-терең жұмыс трекері: Gemini Live фокусты спринт мақсатымен нақты уақытта салыстырады және сигналдармен, дауыспен араласады. Privacy-first — скриншоттар жадыда қалады. Python, WebSocket, таза JS.", "КОД"],
         ["Decentrathon 6.0", "Қазақстанның ең ірі көпбағытты хакатонының қатысушысы — Support Copilot by Grand Mobile бағыты. Дедлайн жағдайында командалық жұмыс; қатысушы сертификаты.", "ХАКАТОН"],
         ["Hardware шеберхана", "Ноутбук жөндеу және пайка — хобби ретінде: платалық диагностика, компоненттерді ауыстыру, микро-пайка. Embedded жолымның қолданбалы жағы.", "БАСҚА"]
       ],
