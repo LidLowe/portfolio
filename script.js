@@ -49,7 +49,7 @@ document.documentElement.className += " js";
 
       "news.title": "NEWS",
       "news.items": [
-        ["2026.12.01", "Personal website launch — TSIS #01", "#SITE"],
+        ["2026.12.01", "Portfolio website is live", "#SITE"],
         ["2026.11.14", "Participant certificate — Decentrathon 6.0", "#HACKATHON"],
         ["2026.10.30", "Decentrathon 6.0 — Support Copilot track", "#HACKATHON"],
         ["2026.10.02", "Applied cryptography: NIST algorithms from scratch", "#STUDY"]
@@ -119,7 +119,7 @@ document.documentElement.className += " js";
 
       "news.title": "НОВОСТИ",
       "news.items": [
-        ["2026.12.01", "Запуск личного сайта — TSIS #01", "#САЙТ"],
+        ["2026.12.01", "Личный сайт запущен", "#САЙТ"],
         ["2026.11.14", "Сертификат участника — Decentrathon 6.0", "#ХАКАТОН"],
         ["2026.10.30", "Decentrathon 6.0 — трек Support Copilot", "#ХАКАТОН"],
         ["2026.10.02", "Прикладная криптография: NIST-алгоритмы с нуля", "#УЧЁБА"]
@@ -189,7 +189,7 @@ document.documentElement.className += " js";
 
       "news.title": "ЖАҢАЛЫҚТАР",
       "news.items": [
-        ["2026.12.01", "Жеке сайттың іске қосылуы — TSIS #01", "#САЙТ"],
+        ["2026.12.01", "Жеке сайт іске қосылды", "#САЙТ"],
         ["2026.11.14", "Қатысушы сертификаты — Decentrathon 6.0", "#ХАКАТОН"],
         ["2026.10.30", "Decentrathon 6.0 — Support Copilot бағыты", "#ХАКАТОН"],
         ["2026.10.02", "Қолданбалы криптография: NIST алгоритмдері нөлден", "#ОҚУ"]
@@ -241,7 +241,7 @@ document.documentElement.className += " js";
 
   /* The intro score, in seconds. Every visual delay lives in style.css;
      JS only needs these to place the name letters and to end the sequence. */
-  var INTRO = { nameAt: 3.1, stagger: 0.04, total: 3.9 };
+  var INTRO = { nameAt: 2.9, stagger: 0.04, total: 3.4 };
   var HERO = { lag: 0.25, stagger: 0.035 };
 
   var currentLang = "en";
